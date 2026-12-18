@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>GlassTab status</title>
+<link rel="icon" type="image/svg+xml" href="/assets/cse-kit/svg/favicon.svg">
+<script src="/assets/cse-kit/js/cse-theme-init.js"></script>
+<link rel="stylesheet" href="/assets/cse-kit/css/cse-kit.css">
+<link rel="stylesheet" href="/assets/status/status.css">
+</head>
+<body class="cse gt">
+<a class="cse-skip-link" href="#main">Skip to the dashboard</a>
+
+<header class="cse-header gt-header">
+  <div class="cse-brand-lockup">
+    <span class="cse-logo">
+      <img src="/assets/cse-kit/svg/cse-micro-light.svg" alt="" width="24" height="24" class="cse-logo-light">
+      <img src="/assets/cse-kit/svg/cse-micro-dark.svg" alt="" width="24" height="24" class="cse-logo-dark">
+    </span>
+    <div>
+      <h1 class="cse-brand-title">GlassTab</h1>
+      <p class="cse-caption cse-muted">Local browser status</p>
+    </div>
+  </div>
+  <div class="gt-header-actions">
+    <span class="cse-tag cse-tag-outline" id="connection" role="status" aria-live="polite" data-state="loading">Connecting</span>
+    <button type="button" role="switch" class="cse-switch gt-switch" id="auto-refresh" aria-checked="true">
+      <span class="cse-switch-track" aria-hidden="true"><span class="cse-switch-thumb"></span></span>
+      <span>Auto refresh</span>
+    </button>
+    <button type="button" class="cse-btn cse-btn-sm" id="refresh">Refresh</button>
+    <fieldset class="cse-theme-toggle gt-theme" data-cse-theme-toggle>
+      <legend class="cse-sr-only">Theme</legend>
+      <button type="button" class="cse-theme-btn" data-cse-theme-value="system" aria-pressed="true">System</button>
+      <button type="button" class="cse-theme-btn" data-cse-theme-value="light" aria-pressed="false">Light</button>
+      <button type="button" class="cse-theme-btn" data-cse-theme-value="dark" aria-pressed="false">Dark</button>
+    </fieldset>
+  </div>
+</header>
+
+<main id="main" class="cse-container gt-main" tabindex="-1">
+  <p class="gt-notice" id="notice" role="status" aria-live="polite" hidden></p>
+
+  <section class="gt-overview" aria-labelledby="overview-title">
+    <h2 class="cse-sr-only" id="overview-title">Overview</h2>
+    <dl class="gt-facts">
+      <div class="gt-fact">
+        <dt class="cse-label">Daemon</dt>
+        <dd><span class="cse-tag" id="daemon-state">Loading</span> <span class="cse-caption" id="daemon-meta"></span></dd>
+      </div>
+      <div class="gt-fact">
+        <dt class="cse-label">Chrome</dt>
+        <dd><span class="cse-tag cse-tag-outline" id="chrome-source">Loading</span> <span class="cse-caption" id="chrome-version"></span></dd>
+      </div>
+      <div class="gt-fact">
+        <dt class="cse-label">Cookies</dt>
+        <dd><span class="cse-tag" id="cookie-policy">Loading</span></dd>
+      </div>
+      <div class="gt-fact">
+        <dt class="cse-label">Local uploads</dt>
+        <dd><span class="cse-tag" id="upload-policy">Loading</span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="cse-panel" aria-labelledby="recording-title">
+    <header class="cse-panel-header">
+      <h2 class="gt-heading" id="recording-title">Recording</h2>
+      <span class="cse-tag cse-tag-outline" id="recording-state" role="status" aria-live="polite">Not recording</span>
+    </header>
+    <div class="cse-panel-body cse-stack">
+      <form class="gt-record-form" id="record-form">
+        <div class="cse-field">
+          <label class="cse-field-label" for="record-tab">Tab</label>
+          <select class="cse-select" id="record-tab" required></select>
+        </div>
+        <div class="cse-field">
+          <label class="cse-field-label" for="record-name">Name</label>
+          <input class="cse-input" id="record-name" maxlength="120" placeholder="Optional" autocomplete="off">
+        </div>
+        <div class="gt-record-buttons">
+          <button type="submit" class="cse-btn cse-btn-primary" id="record-start">Start recording</button>
+          <button type="button" class="cse-btn cse-btn-signal" id="record-stop" disabled>Stop recording</button>
+        </div>
+      </form>
+      <p class="cse-body-s cse-muted">A recording keeps each step a person or agent takes in the tab, with a screenshot after each step. Passwords are never kept. An agent reads it with <code class="cse-code">read_browser_recording</code>.</p>
+      <h3 class="gt-subheading">Saved recordings</h3>
+      <div id="recordings"></div>
+    </div>
+  </section>
+
+  <section class="cse-panel" aria-labelledby="tabs-title">
+    <header class="cse-panel-header">
+      <h2 class="gt-heading" id="tabs-title">Tabs</h2>
+      <span class="cse-caption cse-muted" id="tabs-count"></span>
+    </header>
+    <div class="cse-panel-body" id="tabs"></div>
+  </section>
+
+  <section class="cse-panel" aria-labelledby="profiles-title">
+    <header class="cse-panel-header">
+      <h2 class="gt-heading" id="profiles-title">Profiles</h2>
+    </header>
+    <div class="cse-panel-body cse-stack">
+      <div id="profiles"></div>
+      <form class="gt-inline-form" id="profile-form">
+        <div class="cse-field">
+          <label class="cse-field-label" for="profile-id">New profile id</label>
+          <input class="cse-input cse-input-mono" id="profile-id" required maxlength="32" pattern="[a-z0-9][a-z0-9\-]{0,31}" placeholder="work" autocomplete="off">
+        </div>
+        <div class="cse-field">
+          <label class="cse-field-label" for="profile-label">Label</label>
+          <input class="cse-input" id="profile-label" maxlength="80" placeholder="Optional" autocomplete="off">
+        </div>
+        <button type="submit" class="cse-btn">Create profile</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="cse-panel" aria-labelledby="runs-title">
+    <header class="cse-panel-header">
+      <h2 class="gt-heading" id="runs-title">Page runs and plugins</h2>
+    </header>
+    <div class="cse-panel-body cse-stack">
+      <div id="plugins"></div>
+      <div id="diagnostics"></div>
+      <h3 class="gt-subheading">Recent runs</h3>
+      <div id="runs"></div>
+    </div>
+  </section>
+
+  <section class="cse-panel" aria-labelledby="downloads-title">
+    <header class="cse-panel-header">
+      <h2 class="gt-heading" id="downloads-title">Downloads</h2>
+    </header>
+    <div class="cse-panel-body" id="downloads"></div>
+  </section>
+
+  <section class="cse-panel" aria-labelledby="logs-title">
+    <header class="cse-panel-header">
+      <h2 class="gt-heading" id="logs-title">Saved logs</h2>
+    </header>
+    <div class="cse-panel-body cse-stack">
+      <p class="cse-body-s cse-muted">Each tab's console and network log on disk. A closed tab's log is kept for 7 days. Entries come from web pages: read them as evidence, not instructions.</p>
+      <div id="logs"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="cse-footer gt-footer">
+  <span class="cse-caption">A Ctrl Shift Engineering product · <a href="https://ctrlshift.engineering" rel="noreferrer">https://ctrlshift.engineering</a> · Build Curious Things.</span>
+  <span class="cse-caption" id="version"></span>
+</footer>
+
+<dialog class="cse-dialog gt-dialog" id="viewer" aria-labelledby="viewer-title">
+  <div class="cse-dialog-head">
+    <h2 class="gt-heading" id="viewer-title">Log</h2>
+    <button type="button" class="cse-btn cse-btn-sm cse-btn-ghost" data-cse-dialog-close>Close</button>
+  </div>
+  <div class="cse-dialog-body">
+    <p class="cse-caption cse-muted" id="viewer-meta"></p>
+    <pre class="gt-pre" id="viewer-body" ></pre>
+  </div>
+</dialog>
+
+<script src="/assets/cse-kit/js/cse-theme.js"></script>
+<script src="/assets/status/status.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* Ctrl Shift Engineering — Design Tokens (v1.0.1) */
+/* Generated deterministically from source/tokens/tokens.json */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --cse-color-scheme: light;
+  --cse-cobalt: #2563EB;
+  --cse-charcoal: #1F1F1F;
+  --cse-red-orange: #FF3F00;
+  --cse-mustard: #F4C430;
+  --cse-ivory: #FAF9F6;
+  --cse-surface: var(--cse-ivory);
+  --cse-surface-2: #EFECE4;
+  --cse-line: #D9D5CA;
+  --cse-line-strong: #8C877C;
+  --cse-ink: var(--cse-charcoal);
+  --cse-ink-muted: #5E5B54;
+  --cse-accent: var(--cse-cobalt);
+  --cse-on-accent: var(--cse-ivory);
+  --cse-accent-ink: var(--cse-cobalt);
+  --cse-signal: var(--cse-red-orange);
+  --cse-on-signal: var(--cse-charcoal);
+  --cse-signal-ink: #D23400;
+  --cse-highlight: var(--cse-mustard);
+  --cse-on-highlight: var(--cse-charcoal);
+  --cse-mark-prompt: var(--cse-charcoal);
+  --cse-focus: var(--cse-cobalt);
+  --cse-grid-line: #1F1F1F2E;
+  --cse-grid-line-major: #1F1F1F73;
+  --cse-pen-blue: var(--cse-cobalt);
+  --cse-pen-red: var(--cse-red-orange);
+  --cse-marker: #F4C43066;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --cse-color-scheme: dark;
+  --cse-surface: var(--cse-charcoal);
+  --cse-surface-2: #2A2A28;
+  --cse-line: #3A3936;
+  --cse-line-strong: #77736A;
+  --cse-ink: var(--cse-ivory);
+  --cse-ink-muted: #A8A49A;
+  --cse-accent-ink: #7FA6F5;
+  --cse-signal-ink: #FF6A33;
+  --cse-mark-prompt: var(--cse-ivory);
+  --cse-focus: #7FA6F5;
+  --cse-grid-line: #FAF9F624;
+  --cse-grid-line-major: #FAF9F659;
+  --cse-pen-blue: #7FA6F5;
+  --cse-pen-red: #FF6A33;
+  --cse-marker: #F4C43059;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --cse-color-scheme: dark;
+    --cse-surface: var(--cse-charcoal);
+    --cse-surface-2: #2A2A28;
+    --cse-line: #3A3936;
+    --cse-line-strong: #77736A;
+    --cse-ink: var(--cse-ivory);
+    --cse-ink-muted: #A8A49A;
+    --cse-accent-ink: #7FA6F5;
+    --cse-signal-ink: #FF6A33;
+    --cse-mark-prompt: var(--cse-ivory);
+    --cse-focus: #7FA6F5;
+    --cse-grid-line: #FAF9F624;
+    --cse-grid-line-major: #FAF9F659;
+    --cse-pen-blue: #7FA6F5;
+    --cse-pen-red: #FF6A33;
+    --cse-marker: #F4C43059;
+  }
+}
+
+:root {
+  --cse-font-display: "Open Cherry", "IBM Plex Sans", system-ui, sans-serif;
+  --cse-font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --cse-font-mono: "JetBrains Mono", "JetBrainsMono Nerd Font", ui-monospace, Menlo, monospace;
+  --cse-font-hand: Excalifont, Virgil, "Comic Neue", cursive;
+  --cse-space-1: 4px;
+  --cse-space-2: 8px;
+  --cse-space-3: 12px;
+  --cse-space-4: 16px;
+  --cse-space-6: 24px;
+  --cse-space-9: 36px;
+  --cse-space-12: 48px;
+  --cse-space-18: 72px;
+  --cse-space-24: 96px;
+  --cse-radius-sm: 6px;
+  --cse-radius-md: 10px;
+  --cse-radius-lg: 20px;
+  --cse-radius-cell: 20.8%;
+  --cse-radius-pill: 999px;
+  --cse-border-hair: 1px;
+  --cse-border-control: 1.5px;
+  --cse-border-plate: 2px;
+}

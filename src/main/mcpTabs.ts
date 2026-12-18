@@ -118,7 +118,7 @@ export function tabTools(tool: Maker, tabs: TabsPort): Array<Tool> {
 		),
 		tool(
 			"status_link",
-			"The address of GlassTab's local status page on this machine (127.0.0.1): its tabs, profiles, runs, downloads and logs. Give it to the person; `glasstab status --open` opens it signed in.",
+			"The signed-in link to GlassTab's local status page on this machine (127.0.0.1): its tabs, profiles, recordings, runs, downloads and logs. Give it to the person to open in a browser here; it works only on this machine. `glasstab status --open` opens it too.",
 			{},
 			async () => ({ url: tabs.statusUrl() }),
 		),

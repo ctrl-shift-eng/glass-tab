@@ -8,7 +8,7 @@
 //   GLASSTAB_SKIP_SMOKE=1  skip the smoke tests in the full gate
 
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,9 +23,27 @@ const TAIL_LINES = 60;
 const SKIP_CODE = 77;
 
 const KIT_CLI = "vendor/cse-kit/bin/cse-kit.mjs";
-// Web UI paths covered by the CSE design system. Later phases add the
-// /status dashboard here.
-const KIT_LINT_PATHS = [];
+// Web UI paths covered by the CSE design system: the /status dashboard.
+const KIT_LINT_PATHS = ["web/status"];
+// Files the npm package must carry so an installed GlassTab serves /status
+// offline: the dashboard and the pinned kit's runtime files.
+const PACKAGED_WEB = [
+	"web/status/index.html",
+	"web/status/locked.html",
+	"web/status/status.css",
+	"web/status/status.js",
+	"vendor/cse-kit/css/cse-kit.css",
+	"vendor/cse-kit/js/cse-theme-init.js",
+	"vendor/cse-kit/js/cse-theme.js",
+	"vendor/cse-kit/svg/cse-micro-light.svg",
+	"vendor/cse-kit/svg/cse-micro-dark.svg",
+	"vendor/cse-kit/svg/favicon.svg",
+	"vendor/cse-kit/manifest.json",
+	"vendor/cse-kit/cse-kit.lock.json",
+];
+// The kit folders the package carries; the rest of vendor/ stays out.
+const PACKAGED_KIT =
+	/^vendor\/cse-kit\/(?:(?:css|fonts|svg|js|LICENSES)\/.+|manifest\.json|cse-kit\.lock\.json)$/;
 
 /** Runs one command and returns its status and combined output. */
 function exec(command, commandArgs) {
@@ -67,6 +85,23 @@ function smokeTests() {
 	});
 }
 
+/**
+ * Every runtime file of the pinned kit that its lock lists (CSS, fonts, SVG,
+ * JS, licenses) must be in the package, or /status would miss a file offline.
+ */
+function kitPackProblems(files) {
+	const lockPath = join(root, "vendor/cse-kit/cse-kit.lock.json");
+	if (!existsSync(lockPath)) return ["missing vendor/cse-kit/cse-kit.lock.json"];
+	const lock = JSON.parse(readFileSync(lockPath, "utf8"));
+	const packed = new Set(files);
+	const problems = [];
+	for (const rel of Object.keys(lock.files ?? {})) {
+		const path = `vendor/cse-kit/${rel}`;
+		if (PACKAGED_KIT.test(path) && !packed.has(path)) problems.push(`missing ${path}`);
+	}
+	return problems;
+}
+
 /** Checks the npm package contents from `npm pack --dry-run --json`. */
 function packCheck() {
 	const result = exec(npm, ["pack", "--dry-run", "--json", "--ignore-scripts"]);
@@ -93,14 +128,17 @@ function packCheck() {
 		"skills/page-plugin/SKILL.md",
 		"LICENSE",
 		"package.json",
+		...PACKAGED_WEB,
 	]) {
 		if (!files.includes(required)) problems.push(`missing ${required}`);
 	}
+	problems.push(...kitPackProblems(files));
 	for (const path of files) {
 		if (/\.test\.|\.smoke\./.test(path)) problems.push(`test file ${path}`);
-		if (/^(?:src|scripts|test|\.test-dist|vendor|node_modules)\//.test(path)) {
+		if (/^(?:src|scripts|test|\.test-dist|node_modules)\//.test(path)) {
 			problems.push(`unexpected ${path}`);
 		}
+		if (path.startsWith("vendor/") && !PACKAGED_KIT.test(path)) problems.push(`unexpected ${path}`);
 		if (/(?:^|\/)\.env|\.tgz$|\.map$/.test(path)) problems.push(`unexpected ${path}`);
 	}
 	const summary = `${files.length} file(s): ${files.join(", ")}`;
@@ -116,19 +154,22 @@ function buildSteps() {
 		{ name: "typecheck", run: () => exec(npm, ["run", "typecheck"]) },
 		{ name: "test", run: () => exec(npm, ["test"]) },
 	];
-	if (existsSync(join(root, KIT_CLI))) {
+	// The design kit is pinned, so its checks always run: a missing kit fails.
+	steps.push({
+		name: "cse-kit check",
+		run: () =>
+			existsSync(join(root, KIT_CLI))
+				? exec(process.execPath, [KIT_CLI, "check", "vendor/cse-kit"])
+				: { status: 1, output: `${KIT_CLI} is missing: pin the kit (scripts/pin-cse-kit.mjs)\n` },
+	});
+	for (const path of KIT_LINT_PATHS) {
 		steps.push({
-			name: "cse-kit check",
-			run: () => exec(process.execPath, [KIT_CLI, "check", "vendor/cse-kit"]),
+			name: `cse-kit lint ${path}`,
+			run: () =>
+				existsSync(join(root, KIT_CLI))
+					? exec(process.execPath, [KIT_CLI, "lint", path])
+					: { status: 1, output: `${KIT_CLI} is missing\n` },
 		});
-		for (const path of KIT_LINT_PATHS) {
-			steps.push({
-				name: `cse-kit lint ${path}`,
-				run: () => exec(process.execPath, [KIT_CLI, "lint", path]),
-			});
-		}
-	} else {
-		steps.push({ name: "cse-kit", skip: `${KIT_CLI} not present` });
 	}
 	steps.push({
 		name: "provenance",

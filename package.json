@@ -34,6 +34,14 @@
 		"skills/",
 		"examples/",
 		"automation/glasstab-browser.ts",
+		"web/status/",
+		"vendor/cse-kit/css/",
+		"vendor/cse-kit/fonts/",
+		"vendor/cse-kit/svg/",
+		"vendor/cse-kit/js/",
+		"vendor/cse-kit/LICENSES/",
+		"vendor/cse-kit/manifest.json",
+		"vendor/cse-kit/cse-kit.lock.json",
 		"README.md",
 		"LICENSE"
 	],
@@ -43,7 +51,7 @@
 		"typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.automation.json --noEmit",
 		"lint": "biome check .",
 		"test": "npm run build:test && node scripts/run-tests.mjs",
-		"smoke": "npm run build && node test/smoke-browser.mjs && node test/smoke-plugin.mjs && node test/smoke-mcp.mjs",
+		"smoke": "npm run build && node test/smoke-browser.mjs && node test/smoke-plugin.mjs && node test/smoke-mcp.mjs && node test/smoke-status.mjs",
 		"provenance": "node scripts/check-provenance.mjs --root . --self-test",
 		"gate:light": "node scripts/gate.mjs --light",
 		"gate": "node scripts/gate.mjs"

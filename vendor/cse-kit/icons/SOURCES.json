@@ -1,0 +1,445 @@
+{
+  "package": "lucide-static@1.91.0",
+  "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+  "licenseSpdx": "ISC",
+  "licenseFile": {
+    "file": "LICENSE.txt",
+    "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "bytes": 3208
+  },
+  "strokeWidth": 1.5,
+  "icons": {
+    "alert-circle.svg": {
+      "name": "alert-circle",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "d02cdda798a112da4e8966a14c7e077a4523aae49af532f6aeed3d147d6e3f7f",
+      "bytes": 417
+    },
+    "alert-triangle.svg": {
+      "name": "alert-triangle",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "c5ea97fc00a83ad6c1092423d0450621943915a0c2539249cfac49f9317b3dca",
+      "bytes": 432
+    },
+    "check.svg": {
+      "name": "check",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "939189651af47c54ba267f3e6d84dfd7af1df4ebb0396670f34eeab7f7763224",
+      "bytes": 317
+    },
+    "check-circle-2.svg": {
+      "name": "check-circle-2",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "07087d851d7efc718dc362a83b103cb256cb233b0fa2a975690d7fd0b6aafc9a",
+      "bytes": 365
+    },
+    "chevron-down.svg": {
+      "name": "chevron-down",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "2a56144681d04deab575ace44332c2c75e1089b1812455b310294b672cb26a22",
+      "bytes": 321
+    },
+    "chevron-left.svg": {
+      "name": "chevron-left",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "767cdc909aac64ac0fbd6963201cbee4655e8c05b6400f6bafd35a35f393d178",
+      "bytes": 323
+    },
+    "chevron-right.svg": {
+      "name": "chevron-right",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "47dea33272f88e9867b01880d013a4ba9925d4392b71553217e12dc0de3bf970",
+      "bytes": 323
+    },
+    "chevron-up.svg": {
+      "name": "chevron-up",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "f65cc10cfa91d52c0008c6e645876ba56f310cc3ead85340deb396af8387cef1",
+      "bytes": 321
+    },
+    "copy.svg": {
+      "name": "copy",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "5961c782bde58332bc5c18f0280f85257f846de1b010db019be2c0aaf76ded76",
+      "bytes": 416
+    },
+    "download.svg": {
+      "name": "download",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "f4755b5470cbe7e63bb3801b8ea971a26582b705cd9ca124fb467ca3372fe6fd",
+      "bytes": 399
+    },
+    "eye.svg": {
+      "name": "eye",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "cb476938b45dffb6f8a894f72908cb7bc542f1616559e5e46992a20729b4902e",
+      "bytes": 436
+    },
+    "eye-off.svg": {
+      "name": "eye-off",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "c055f12d227f3267e8915e147dfe2e6ec615c358807ca41382c323449b0e6f3a",
+      "bytes": 580
+    },
+    "file.svg": {
+      "name": "file",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "d4aa5778285cdf3926c8f92be646575e561b69487f8f1f0dfbbe6fad7cb17e5d",
+      "bytes": 450
+    },
+    "file-audio.svg": {
+      "name": "file-audio",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "37545bdb324d8e704b64d9b0247d7d634abbcfd752f4833e9403e4d80760051e",
+      "bytes": 552
+    },
+    "filter.svg": {
+      "name": "filter",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "9037db1bc119edc35894b7adc609b9de81806310e8a84b92ade6736da443c27a",
+      "bytes": 449
+    },
+    "folder.svg": {
+      "name": "folder",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "dc51fe8fbff9ca3db309b8a795913258ac7b075b6a0872de9667dca7b3479934",
+      "bytes": 421
+    },
+    "grid-2x2.svg": {
+      "name": "grid-2x2",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "070e8be3a046e1913f00c3e2f56b95197e31ddce7a09ff53c18a35097b906d67",
+      "bytes": 390
+    },
+    "headphones.svg": {
+      "name": "headphones",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "a3fecb3d748ada097d045cd132786cd914e9b56842d7f31dae061c60d7b213c6",
+      "bytes": 430
+    },
+    "inbox.svg": {
+      "name": "inbox",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "689200949ad2c56f03417f40e65c7f6439b8211858fc57cd8b9bfcfa87bb05a5",
+      "bytes": 465
+    },
+    "info.svg": {
+      "name": "info",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "90c57ca31b64221974a4c52102b25a3a0d69430038d83bdc16aba57335730eb5",
+      "bytes": 371
+    },
+    "layers.svg": {
+      "name": "layers",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "9abd99c649d3688cfd4f991efbabf9e654784b88a4ef3f0ec976fde709613d9e",
+      "bytes": 589
+    },
+    "loader-circle.svg": {
+      "name": "loader-circle",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "4b2a73bdd3b99eaed7fd93388e3f1b332e83613e6fe7c3de452317a0cc8cb4f3",
+      "bytes": 337
+    },
+    "lock.svg": {
+      "name": "lock",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "f19ba8a68f86646f13ab0ff51b553d18a25c903557b0745b7b3cfe27d527ac21",
+      "bytes": 386
+    },
+    "maximize-2.svg": {
+      "name": "maximize-2",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "37af62e410d9139c367384993f25beaddd1f7f3f90d7e952423d77307590d735",
+      "bytes": 392
+    },
+    "minus.svg": {
+      "name": "minus",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "cdf4f35af2c271631959b858645e65901a8ae13fd0fbad31369dc80de007c8f9",
+      "bytes": 310
+    },
+    "monitor.svg": {
+      "name": "monitor",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "0fc6756ceeacf2f5f9ff540b455407e14a9b804db803c998f197cced4a9635b1",
+      "bytes": 426
+    },
+    "moon.svg": {
+      "name": "moon",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "b9e73e43df7fdcafe014841809a0b8225c5a8cacc95db70f42485c2ee87faced",
+      "bytes": 411
+    },
+    "mouse-pointer.svg": {
+      "name": "mouse-pointer",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "fde039c5af52463560726af4ec11df1ab1593cfbafa6fcf6899bd222c5bfb4ca",
+      "bytes": 453
+    },
+    "music.svg": {
+      "name": "music",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "e6c0fbef8aa61286d5f44ca222fdbd28c3db5123e15d7b80259b1390baade724",
+      "bytes": 428
+    },
+    "pause.svg": {
+      "name": "pause",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "c0673116ec0a44c5178168a4bf792efa2c6c2c12a06e967ea0b2bb70aea2957c",
+      "bytes": 391
+    },
+    "pencil.svg": {
+      "name": "pencil",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "4b53b199eab6393c94cf875da72870250e0d294bbef4557d712986c850cd7afe",
+      "bytes": 456
+    },
+    "play.svg": {
+      "name": "play",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "672d2ed28e04c3fb0651ddd67d782fce8f77c5e9fcb823d6497b42775059939b",
+      "bytes": 383
+    },
+    "plus.svg": {
+      "name": "plus",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "6bb21e81495d6191439a3a2f67701e925cd72fe2a75b4878ade821f00186fc90",
+      "bytes": 333
+    },
+    "refresh-cw.svg": {
+      "name": "refresh-cw",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "0fcf3f73f71843a23b1e77bc4043b0d34b09886a8b7c502bd07beed02a902c7f",
+      "bytes": 475
+    },
+    "repeat.svg": {
+      "name": "repeat",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "a5e026171bcb2c8183d34c998aa79d9d249fc0db99025fc09d8fccb8ff13c670",
+      "bytes": 426
+    },
+    "rotate-cw.svg": {
+      "name": "rotate-cw",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "769000cd6353a08c81a774125c34d87294d9a3b0e25a2bd4ddabebee5bfff2c3",
+      "bytes": 381
+    },
+    "search.svg": {
+      "name": "search",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "60935f2aecf9815f7e62d1502b52822d63540fd0c9b7d9e99396325616bcfef8",
+      "bytes": 354
+    },
+    "settings.svg": {
+      "name": "settings",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "32f18224abf1f360ac4963601b05995fcf5afc66ea057f30c5d01ca0a544b735",
+      "bytes": 667
+    },
+    "skip-back.svg": {
+      "name": "skip-back",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "c74d2dc008a36c483f6f5c069d144a528e530d4551ab4dd19aeca976e17b7a7a",
+      "bytes": 417
+    },
+    "skip-forward.svg": {
+      "name": "skip-forward",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "5d9281b3e725a7b5d85a8eb52f9cb1e4837ec3c7390b3b9f1dd2c6165b1e6f0b",
+      "bytes": 418
+    },
+    "sliders-horizontal.svg": {
+      "name": "sliders-horizontal",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "7c66d6d568e078b64b242ef06205fad321e5d8d7073e6d89ea99cd529d04df57",
+      "bytes": 513
+    },
+    "square.svg": {
+      "name": "square",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "117001474b5e42535c72999a10ec31d3083e91fd88b976825d999e320112df8e",
+      "bytes": 340
+    },
+    "sun.svg": {
+      "name": "sun",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "d7f259df7c3d6bf6416399f5fc0f24dfabb7d5cc01e839f629c577671ccbcf70",
+      "bytes": 561
+    },
+    "trash-2.svg": {
+      "name": "trash-2",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "109094f118cc7700155248c20d7c2cf464ba97b6145e2ad0910657de90a80a23",
+      "bytes": 469
+    },
+    "unlock.svg": {
+      "name": "unlock",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "d93844f09149f9e593143c1ee960832f0ad7f430ebac1e5e297a7f18787bfe4c",
+      "bytes": 387
+    },
+    "volume-2.svg": {
+      "name": "volume-2",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "5d3ca682baad250e099c1c9d924ae27d2808ba8e8f7380c4bf6d8d2ef37bf99d",
+      "bytes": 557
+    },
+    "volume-x.svg": {
+      "name": "volume-x",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "ba0b0d9da665825a3d7eb03bfd3a9c91968e2e4b769ec50994c3db959fffc796",
+      "bytes": 524
+    },
+    "x.svg": {
+      "name": "x",
+      "strokeWidth": 1.5,
+      "licenseSpdx": "ISC",
+      "licenseFile": "LICENSE.txt",
+      "sourceUrl": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.91.0.tgz",
+      "sha256": "e097d5cbc9cd8038d92702df116596753baf9bcefeecf70b9fd62b1a8a91082c",
+      "bytes": 334
+    }
+  }
+}

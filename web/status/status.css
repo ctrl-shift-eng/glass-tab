@@ -1,0 +1,348 @@
+/* GlassTab status dashboard. Kit tokens and components only (vendor/cse-kit v1.0.1): no raw colours,
+ * no gradients, no shadows, hairline borders. */
+
+html,
+body.gt {
+	margin: 0;
+	min-height: 100vh;
+}
+
+body.gt {
+	display: flex;
+	flex-direction: column;
+	overflow-wrap: anywhere;
+}
+
+.gt-header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.gt-header-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--cse-space-2) var(--cse-space-3);
+}
+
+.gt-theme {
+	margin: 0;
+	min-width: 0;
+}
+
+.gt-switch {
+	font-size: 14px;
+}
+
+.gt-main {
+	flex: 1 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--cse-space-6);
+	padding-top: var(--cse-space-6);
+	padding-bottom: var(--cse-space-9);
+}
+
+.gt-main:focus {
+	outline: none;
+}
+
+.gt-main:focus-visible {
+	outline: 2px solid var(--cse-focus);
+	outline-offset: 2px;
+}
+
+.gt-heading {
+	font-family: var(--cse-font-sans);
+	font-size: 18px;
+	line-height: 24px;
+	font-weight: 600;
+}
+
+.gt-subheading {
+	font-family: var(--cse-font-sans);
+	font-size: 15px;
+	line-height: 20px;
+	font-weight: 600;
+}
+
+/* Notices: a hairline box with a text label, never colour alone. */
+.gt-notice {
+	margin: 0;
+	padding: var(--cse-space-2) var(--cse-space-3);
+	border: var(--cse-border-hair) solid var(--cse-line-strong);
+	border-radius: var(--cse-radius-sm);
+	background-color: var(--cse-surface-2);
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.gt-notice[data-kind="error"] {
+	border-color: var(--cse-signal);
+	border-width: var(--cse-border-control);
+}
+
+/* Overview strip */
+.gt-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	margin: 0;
+	border: var(--cse-border-control) solid var(--cse-line-strong);
+	border-radius: var(--cse-radius-md);
+	overflow: hidden;
+}
+
+.gt-fact {
+	display: flex;
+	flex-direction: column;
+	gap: var(--cse-space-2);
+	padding: var(--cse-space-3) var(--cse-space-4);
+	border-right: var(--cse-border-hair) solid var(--cse-line);
+	border-bottom: var(--cse-border-hair) solid var(--cse-line);
+	min-width: 0;
+}
+
+.gt-fact dt {
+	color: var(--cse-ink-muted);
+}
+
+.gt-fact dd {
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--cse-space-2);
+	min-width: 0;
+}
+
+/* Forms */
+.gt-record-form,
+.gt-inline-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--cse-space-3);
+}
+
+.gt-record-form .cse-field,
+.gt-inline-form .cse-field {
+	flex: 1 1 220px;
+	min-width: 0;
+}
+
+.gt-record-form .cse-select,
+.gt-record-form .cse-input,
+.gt-inline-form .cse-input {
+	width: 100%;
+}
+
+.gt-record-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--cse-space-2);
+}
+
+/* Tables: tabular on wide screens, stacked rows on narrow ones. */
+.gt-table-wrap {
+	border: var(--cse-border-hair) solid var(--cse-line-strong);
+	border-radius: var(--cse-radius-md);
+	overflow: hidden;
+}
+
+.gt-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.gt-table th,
+.gt-table td {
+	padding: var(--cse-space-2) var(--cse-space-3);
+	text-align: left;
+	vertical-align: top;
+	border-bottom: var(--cse-border-hair) solid var(--cse-line);
+}
+
+.gt-table th {
+	background-color: var(--cse-surface-2);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.gt-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.gt-cell-main {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.gt-url {
+	font-family: var(--cse-font-mono);
+	font-size: 12px;
+	line-height: 16px;
+	color: var(--cse-ink-muted);
+	word-break: break-all;
+}
+
+.gt-mono {
+	font-family: var(--cse-font-mono);
+	font-size: 13px;
+	line-height: 18px;
+}
+
+.gt-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--cse-space-1);
+}
+
+.gt-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--cse-space-2);
+}
+
+.gt-actions-cell {
+	width: 1%;
+	white-space: nowrap;
+}
+
+.gt-actions-cell .gt-actions {
+	flex-wrap: nowrap;
+}
+
+.gt-nowrap {
+	white-space: nowrap;
+}
+
+.gt-empty {
+	margin: 0;
+	padding: var(--cse-space-3) var(--cse-space-4);
+	border: var(--cse-border-hair) dashed var(--cse-line-strong);
+	border-radius: var(--cse-radius-md);
+	color: var(--cse-ink-muted);
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.gt-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: var(--cse-space-2);
+}
+
+.gt-list li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--cse-space-2);
+}
+
+/* Log and recording viewer */
+.gt-dialog {
+	width: min(880px, calc(100vw - 32px));
+}
+
+.gt-pre {
+	margin: 0;
+	max-height: 60vh;
+	overflow: auto;
+	padding: var(--cse-space-3);
+	border: var(--cse-border-hair) solid var(--cse-line);
+	border-radius: var(--cse-radius-sm);
+	background-color: var(--cse-surface-2);
+	font-family: var(--cse-font-mono);
+	font-size: 12px;
+	line-height: 18px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.gt-locked {
+	align-items: flex-start;
+	text-align: left;
+	max-width: 640px;
+}
+
+.gt-command {
+	max-height: none;
+	font-size: 14px;
+}
+
+.gt-footer {
+	flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+	.gt-header {
+		position: static;
+	}
+
+	.gt-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+
+	.gt-table,
+	.gt-table tbody,
+	.gt-table tr,
+	.gt-table td {
+		display: block;
+		width: 100%;
+	}
+
+	.gt-table tr {
+		padding: var(--cse-space-2) 0;
+		border-bottom: var(--cse-border-hair) solid var(--cse-line);
+	}
+
+	.gt-table tbody tr:last-child {
+		border-bottom: 0;
+	}
+
+	.gt-table td {
+		display: grid;
+		grid-template-columns: 96px minmax(0, 1fr);
+		gap: var(--cse-space-3);
+		padding: var(--cse-space-1) var(--cse-space-3);
+		border-bottom: 0;
+	}
+
+	.gt-table td > * {
+		justify-self: start;
+	}
+
+	.gt-actions-cell .gt-actions {
+		flex-wrap: wrap;
+	}
+
+	.gt-nowrap {
+		white-space: normal;
+	}
+
+	.gt-table td::before {
+		content: attr(data-label);
+		font-family: var(--cse-font-mono);
+		font-size: 12px;
+		line-height: 20px;
+		color: var(--cse-ink-muted);
+	}
+
+	.gt-actions-cell {
+		width: 100%;
+		white-space: normal;
+	}
+}

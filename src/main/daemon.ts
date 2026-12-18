@@ -10,6 +10,7 @@
 
 import { join } from "node:path";
 import { errorText } from "../domain/browser.js";
+import type { RecordingArgs } from "../domain/browserAdvanced.js";
 import type { Obj } from "../domain/browserOps.js";
 import { VERSION } from "../index.js";
 import { installBrowser } from "./browserInstall.js";
@@ -32,7 +33,7 @@ import { type DaemonOptions, writeDaemonOptions } from "./options.js";
 import { PageControls } from "./pageControl.js";
 import { browserRunTabs, PageRuns } from "./pageRuns.js";
 import { browserTabPort, PluginHost } from "./pluginHost.js";
-import { explainStoppedTab, ProfileChromes } from "./profileChromes.js";
+import { explainStoppedTab, PROFILE_IDLE_MS, ProfileChromes } from "./profileChromes.js";
 import { createProfile, DEFAULT_PROFILE, hasProfile, listProfiles } from "./profiles.js";
 import {
 	DAEMON_FLAG,
@@ -43,6 +44,7 @@ import {
 } from "./serverFile.js";
 import { serverIdentity } from "./serverId.js";
 import { downloadsLog, ensureStateDir, itemsDir, logsDir, runsDir, tabsFile } from "./state.js";
+import { type StatusPort, statusLink, statusRoutes } from "./status.js";
 import { ItemStore } from "./store.js";
 import { TabLogs } from "./tabLogs.js";
 import { Tabs } from "./tabs.js";
@@ -298,8 +300,9 @@ export async function startDaemon(
 	}
 
 	let mcp: RunningMcp | null = null;
+	/** The signed-in link to the status page (status.ts): its token is derived from the daemon's. */
 	function statusUrl(): string {
-		return `http://127.0.0.1:${mcp?.port ?? options.port}/status`;
+		return statusLink(mcp?.port ?? options.port, token);
 	}
 
 	const tools: ReadonlyArray<Tool> = [
@@ -340,7 +343,24 @@ export async function startDaemon(
 		...itemTools(tool, store, controls.staging),
 	];
 
-	function statusData(): Obj {
+	/** Chrome's own version string, read once over CDP from the default profile's browser. */
+	let chromeProduct: string | null = null;
+	async function chromeVersionText(): Promise<string | null> {
+		if (chromeProduct) return chromeProduct;
+		const cdp = tabs.browserCdp(DEFAULT_PROFILE);
+		if (!cdp) return null;
+		const answer = await cdp
+			.send<{ product?: string }>("Browser.getVersion")
+			.catch(() => ({ product: undefined }));
+		chromeProduct = answer.product ?? null;
+		return chromeProduct;
+	}
+
+	async function statusData(): Promise<Obj> {
+		const recordingNow = controls.recordStatus();
+		const saved = await controls
+			.recording(undefined, { command: "recordings", limit: 20 })
+			.catch((error: unknown) => ({ recordings: [], error: errorText(error) }));
 		return {
 			name: "glasstab",
 			version: VERSION,
@@ -348,16 +368,93 @@ export async function startDaemon(
 			pid: process.pid,
 			port: mcp?.port ?? null,
 			home,
-			chrome: { path: found.path, source: found.source, headless: options.headless },
+			now: Date.now(),
+			chrome: {
+				path: found.path,
+				source: found.source,
+				headless: options.headless,
+				version: await chromeVersionText(),
+			},
 			policy: options.policy,
-			profiles: profileRows(),
-			tabs: tabs.list(),
-			plugins: host.listPlugins().map((m) => ({ id: m.id, name: m.name, source: m.source })),
+			profiles: profileRows().map((row) => ({
+				...row,
+				idleTimeoutMs: row.builtIn ? null : PROFILE_IDLE_MS,
+			})),
+			tabs: tabs.list().map((tab) => ({ ...tab, recording: recordingNow.get(tab.id) ?? null })),
+			plugins: host.listPlugins().map((m) => ({
+				id: m.id,
+				name: m.name,
+				source: m.source,
+				...(m.version ? { version: m.version } : {}),
+				actions: Object.entries(m.actions).map(([id, a]) => ({ id, title: a.title })),
+			})),
 			diagnostics: host.getDiagnostics(),
-			runs: pageRuns.listRuns({ limit: 10 }),
+			runs: pageRuns.listRuns({ limit: 20 }),
+			recordings: Array.isArray(saved.recordings) ? saved.recordings : [],
+			downloads: logs.downloads(20),
+			logs: logs.tabs().slice(0, 30),
 			statusUrl: statusUrl(),
 		};
 	}
+
+	const statusPort: StatusPort = {
+		snapshot: statusData,
+		async focusTab(id) {
+			tabs.focus(id);
+			if (!options.headless) {
+				const cdp = tabs.browserCdp(tabs.profileOf(id));
+				if (cdp) await focusTab(cdp, tabs.handle(id).targetId).catch(() => null);
+			}
+			return { focused: id };
+		},
+		async closeTab(id) {
+			tabs.close(id);
+			return { closed: id };
+		},
+		async saveTabLog(id) {
+			tabs.get(id);
+			logs.flush();
+			const kept = logs.tabs().find((t) => t.tabId === id);
+			return { tabId: id, saved: kept !== undefined, updatedAt: kept?.updatedAt ?? null };
+		},
+		recording: (id, operation, name) =>
+			controls.recording(id, {
+				command: "record",
+				operation,
+				...(name ? { name } : {}),
+			} as RecordingArgs),
+		readRecording: (id) =>
+			controls.recording(undefined, {
+				command: "recording-read",
+				recordingId: id,
+			} as RecordingArgs),
+		deleteRecording: (id) =>
+			controls.recording(undefined, {
+				command: "record",
+				operation: "delete",
+				recordingId: id,
+			} as RecordingArgs),
+		async createProfile(id, label) {
+			createProfile(home, { id, ...(label ? { label } : {}) });
+			return { created: id };
+		},
+		async startProfile(id) {
+			if (!hasProfile(home, id)) throw new Error(`no profile ${id}`);
+			await profileChromes.ensure(id);
+			return { started: id };
+		},
+		async stopProfile(id) {
+			if (!hasProfile(home, id)) throw new Error(`no profile ${id}`);
+			await profileChromes.stop(id);
+			return { stopped: id };
+		},
+		async cancelRun(id) {
+			return pageRuns.cancelRun(id, "cancelled from the status page");
+		},
+		async readLog(id, kind, limit) {
+			return { tabId: id, kind, entries: logs.read(id, kind, limit) };
+		},
+	};
 
 	const routes: Array<Route> = [
 		function stopRoute(request, response, context) {
@@ -375,34 +472,7 @@ export async function startDaemon(
 			setTimeout(() => void stop(quit), 50);
 			return true;
 		},
-		function apiRoute(request, response, context) {
-			if (context.url.pathname !== "/api/status") return false;
-			if (!context.authorized) {
-				unauthorized(response);
-				return true;
-			}
-			if (request.method !== "GET") {
-				sendJson(response, 405, { error: "GET only" }, { allow: "GET" });
-				return true;
-			}
-			sendJson(response, 200, statusData());
-			return true;
-		},
-		// The status page's place. A later release serves the dashboard here; this answers that it is running.
-		function statusRoute(request, response, context) {
-			if (context.url.pathname !== "/status") return false;
-			if (request.method !== "GET") {
-				sendJson(response, 405, { error: "GET only" }, { allow: "GET" });
-				return true;
-			}
-			sendJson(response, 200, {
-				name: "glasstab",
-				version: VERSION,
-				running: true,
-				dashboard: "not yet available: `glasstab status` prints the daemon's state",
-			});
-			return true;
-		},
+		...statusRoutes({ token, port: statusPort, log }),
 	];
 
 	async function shutdown(quitChrome: boolean): Promise<void> {

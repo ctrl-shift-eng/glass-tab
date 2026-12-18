@@ -53,8 +53,8 @@ vendored design kit.
 ## Gates
 
 - Light gate, once per phase and per fix round: `npm run gate:light`
-  (lint, build, typecheck, tests, design kit checks when the kit is present,
-  provenance).
+  (lint, build, typecheck, tests, `cse-kit check vendor/cse-kit`,
+  `cse-kit lint web/status`, provenance).
 - Full gate, once before review and push: `npm run gate` (the light gate, plus
   smoke tests and an `npm pack --dry-run` check of the package contents).
   `GLASSTAB_SKIP_SMOKE=1` skips the smoke tests.
@@ -67,4 +67,8 @@ blobs. Covered: the local `/status` HTML/CSS dashboard and any `ai-docs`
 pages. Not covered: third-party web pages loaded in browser tabs, captured
 recordings and screenshots, user plugin output, and CLI terminal text.
 Use the flat five-colour palette, offline typography, hairline borders and
-light and dark themes.
+light and dark themes. The dashboard's HTML, CSS and JS live in `web/status/`
+and ship in the npm package with the kit's runtime files. To pin a new kit
+release, run `node scripts/pin-cse-kit.mjs <cse-kit-X.Y.Z.tgz> --sha256 <hex>`
+and add the printed lock digest to `APPROVED_KIT_LOCKS` in
+`scripts/check-provenance.mjs`.

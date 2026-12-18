@@ -1,0 +1,587 @@
+{
+  "fileCount": 143,
+  "files": {
+    "LICENSES/Excalifont-LICENSE.txt": {
+      "bytes": 4922,
+      "sha256": "122bc55825c8bb0cd2c4de0f4240c87425da096673c1c8ddb527e787f5dd03fe"
+    },
+    "LICENSES/IBMPlexSans-LICENSE.txt": {
+      "bytes": 4429,
+      "sha256": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd"
+    },
+    "LICENSES/JetBrainsMono-LICENSE.txt": {
+      "bytes": 4524,
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b"
+    },
+    "LICENSES/Lucide-LICENSE.txt": {
+      "bytes": 3208,
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    "LICENSES/OpenCherry-LICENSE.txt": {
+      "bytes": 1069,
+      "sha256": "c7e253c8142d68ba3d18daf9819f231b7056659ac9f7687bb9b5560f8defef65"
+    },
+    "bin/cse-kit.mjs": {
+      "bytes": 133173,
+      "sha256": "8d48c390f0bb2be65cac309306e2007dde6e217da13e6e380b09e03e107a8728"
+    },
+    "css/cse-components.css": {
+      "bytes": 37178,
+      "sha256": "eb8e4a5a451ae90eb724b5a6eea547e5ca400643fad532e397c81d6f9397838a"
+    },
+    "css/cse-fonts.css": {
+      "bytes": 4191,
+      "sha256": "012c4ac17d02da4f4aeff28bb13610551e3f8d215f173b9c36c8e35746308acf"
+    },
+    "css/cse-kit.css": {
+      "bytes": 44290,
+      "sha256": "172da535f4e6e3c58233a894f9513376405997a2905f50d32094fa7c1f45f21c"
+    },
+    "css/cse-tokens.css": {
+      "bytes": 2919,
+      "sha256": "2ed3eeee242dc66e18f03d00b85baf499a91eae7f6e1e6a89ef9694e1ddcc731"
+    },
+    "examples/library.html": {
+      "bytes": 19580,
+      "sha256": "4ee8e7ed7965c1d7afe2ca0cc4acd4dba6f784d9d514a49d7718d97bdc4c1e1f"
+    },
+    "examples/player.html": {
+      "bytes": 20893,
+      "sha256": "07544b16f11840d3fdd727ae55c06c0d61d49f3709f9018e00b22de8735b965f"
+    },
+    "examples/react/react-starter.html": {
+      "bytes": 724,
+      "sha256": "961286295c28b9c4734e4387d8322a6922f25812df8ed007bee6294ff495a40c"
+    },
+    "examples/react/starter.bundle.js": {
+      "bytes": 746666,
+      "sha256": "daf7ec24770050ba071c93fd009127ecc809d6107574dfe492d16d2dc46e3e9b"
+    },
+    "examples/react/starter.tsx": {
+      "bytes": 10063,
+      "sha256": "ef0ee5c798d926978cb5ae9da01b7074e371d04a0afc9105f61a26efdb0d72c3"
+    },
+    "examples/studio.html": {
+      "bytes": 19480,
+      "sha256": "c10457e90374c36488eeb95b86df749db54e28d60073f74c2502c4e98faaac88"
+    },
+    "examples/templates/diagram.html": {
+      "bytes": 6171,
+      "sha256": "2736f2179908a42adac261813ede351896b3d3b53b5fa2bb1707e1d38898de5f"
+    },
+    "examples/templates/plan.html": {
+      "bytes": 9171,
+      "sha256": "34bb4b41886e95c3cf38d129d6c8974299cd7a66d59fbfdbb5fa182c0942a716"
+    },
+    "examples/templates/prototype.html": {
+      "bytes": 5972,
+      "sha256": "6c096e2379bf6507edcf4fe57e7e9180461e3ecb2fbfa087c4d945d56cb795c1"
+    },
+    "examples/templates/report.html": {
+      "bytes": 7083,
+      "sha256": "4bddccbcd2e32f125d1c30ef3a03540845532fa27618a9aadfb71a87ced53024"
+    },
+    "examples/templates/sketch.html": {
+      "bytes": 5608,
+      "sha256": "3f52aa85bb3062cc3419de0a9917823ccce875072a3de79f1b6fb11cd89dba87"
+    },
+    "fonts/Excalifont-Regular-Latin.woff2": {
+      "bytes": 24956,
+      "sha256": "e4423b318e11432aff2e6e865e300b7ca270f92321a3f56632268fede01c1b48"
+    },
+    "fonts/Excalifont-Regular-LatinExt.woff2": {
+      "bytes": 12220,
+      "sha256": "4fb8ad69be9aeac5664d99e5aa3a68a27ea40c98943b80387f7cd55c034fcc93"
+    },
+    "fonts/IBMPlexSans-Regular-Latin.woff2": {
+      "bytes": 22588,
+      "sha256": "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"
+    },
+    "fonts/IBMPlexSans-Regular-LatinExt.woff2": {
+      "bytes": 15980,
+      "sha256": "c93d2a12aaa280f68b9ab7b726ff8dfedda67c99ef9abed047c1847a1cc6d583"
+    },
+    "fonts/IBMPlexSans-SemiBold-Latin.woff2": {
+      "bytes": 24252,
+      "sha256": "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"
+    },
+    "fonts/IBMPlexSans-SemiBold-LatinExt.woff2": {
+      "bytes": 16448,
+      "sha256": "b25dfd4f979e442ae1e25cd0894463434cf01ba21ac1a35d39f4a82bd4cc060e"
+    },
+    "fonts/JetBrainsMono-Regular-Latin.woff2": {
+      "bytes": 21168,
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb"
+    },
+    "fonts/JetBrainsMono-Regular-LatinExt.woff2": {
+      "bytes": 7336,
+      "sha256": "505dfba8ecbe77e82765f36d317ed7ef4ac42719dc5f4ae68d1c483fd22d0d14"
+    },
+    "fonts/JetBrainsMono-SemiBold-Latin.woff2": {
+      "bytes": 21860,
+      "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147"
+    },
+    "fonts/JetBrainsMono-SemiBold-LatinExt.woff2": {
+      "bytes": 7512,
+      "sha256": "90899aac1c15552c028fd205376bb537a2a5205164fe8626efabad77d7260c20"
+    },
+    "fonts/OpenCherry-Regular.otf": {
+      "bytes": 12288,
+      "sha256": "65926895406e0eff601b638b49ccea18d662075f3b2121a90f5a7101e5fbe618"
+    },
+    "fonts/SOURCES.json": {
+      "bytes": 5819,
+      "sha256": "5e89d311dfd1198dff6be0ef7ac176fd483997898ca72f1ee5b7651a3743a296"
+    },
+    "guide/components.html": {
+      "bytes": 111820,
+      "sha256": "f8a4aabce6e785e71739ce63d5dbe8fc8f8b70ad684bcc20612ab9d791c0b8f7"
+    },
+    "guide/downloads.html": {
+      "bytes": 18038,
+      "sha256": "0de519a872c2333fe510aef5abd147790de8871ea04fdbb58f142b0441c11056"
+    },
+    "guide/examples.html": {
+      "bytes": 160993,
+      "sha256": "fc0141fc1dd877db75fc088e3c044904496f07f49c3df983e16bbda429ccb66c"
+    },
+    "guide/foundations.html": {
+      "bytes": 56142,
+      "sha256": "cc9d7784c3b1dedc1eac42d75bb05a09bf0f3f0543e77ba233a29e901cedfd90"
+    },
+    "guide/guide.css": {
+      "bytes": 11681,
+      "sha256": "8c26ab595fefcb15f0743027093ef1c42aefeb30f550ea33320ccc2d02f322a7"
+    },
+    "guide/guide.js": {
+      "bytes": 7412,
+      "sha256": "de6d7d70ff2c727464c4e84841b980ebc5f6e93e331de0e11fef0a72357b1658"
+    },
+    "guide/identity.html": {
+      "bytes": 18835,
+      "sha256": "36bab625b4bc3a239f9b46b7382b876f7f2c23c71bef36f027c210b2d2bbf30b"
+    },
+    "guide/index.html": {
+      "bytes": 14345,
+      "sha256": "5350903592ad047985b157a43e4bba9cf3490e7e46126a11fb235ed1f5c5cba1"
+    },
+    "guide/releases.html": {
+      "bytes": 27243,
+      "sha256": "25173de74a2fbb6517c72c74f59f3cff4f121536886a01de4302bb2a89f24027"
+    },
+    "icons/SOURCES.json": {
+      "bytes": 16536,
+      "sha256": "23a4db8962c0f1e292aa224e7d5e0d965addfd830b0862317048f98ccb5405d0"
+    },
+    "icons/alert-circle.svg": {
+      "bytes": 417,
+      "sha256": "d02cdda798a112da4e8966a14c7e077a4523aae49af532f6aeed3d147d6e3f7f"
+    },
+    "icons/alert-triangle.svg": {
+      "bytes": 432,
+      "sha256": "c5ea97fc00a83ad6c1092423d0450621943915a0c2539249cfac49f9317b3dca"
+    },
+    "icons/check-circle-2.svg": {
+      "bytes": 365,
+      "sha256": "07087d851d7efc718dc362a83b103cb256cb233b0fa2a975690d7fd0b6aafc9a"
+    },
+    "icons/check.svg": {
+      "bytes": 317,
+      "sha256": "939189651af47c54ba267f3e6d84dfd7af1df4ebb0396670f34eeab7f7763224"
+    },
+    "icons/chevron-down.svg": {
+      "bytes": 321,
+      "sha256": "2a56144681d04deab575ace44332c2c75e1089b1812455b310294b672cb26a22"
+    },
+    "icons/chevron-left.svg": {
+      "bytes": 323,
+      "sha256": "767cdc909aac64ac0fbd6963201cbee4655e8c05b6400f6bafd35a35f393d178"
+    },
+    "icons/chevron-right.svg": {
+      "bytes": 323,
+      "sha256": "47dea33272f88e9867b01880d013a4ba9925d4392b71553217e12dc0de3bf970"
+    },
+    "icons/chevron-up.svg": {
+      "bytes": 321,
+      "sha256": "f65cc10cfa91d52c0008c6e645876ba56f310cc3ead85340deb396af8387cef1"
+    },
+    "icons/copy.svg": {
+      "bytes": 416,
+      "sha256": "5961c782bde58332bc5c18f0280f85257f846de1b010db019be2c0aaf76ded76"
+    },
+    "icons/download.svg": {
+      "bytes": 399,
+      "sha256": "f4755b5470cbe7e63bb3801b8ea971a26582b705cd9ca124fb467ca3372fe6fd"
+    },
+    "icons/eye-off.svg": {
+      "bytes": 580,
+      "sha256": "c055f12d227f3267e8915e147dfe2e6ec615c358807ca41382c323449b0e6f3a"
+    },
+    "icons/eye.svg": {
+      "bytes": 436,
+      "sha256": "cb476938b45dffb6f8a894f72908cb7bc542f1616559e5e46992a20729b4902e"
+    },
+    "icons/file-audio.svg": {
+      "bytes": 552,
+      "sha256": "37545bdb324d8e704b64d9b0247d7d634abbcfd752f4833e9403e4d80760051e"
+    },
+    "icons/file.svg": {
+      "bytes": 450,
+      "sha256": "d4aa5778285cdf3926c8f92be646575e561b69487f8f1f0dfbbe6fad7cb17e5d"
+    },
+    "icons/filter.svg": {
+      "bytes": 449,
+      "sha256": "9037db1bc119edc35894b7adc609b9de81806310e8a84b92ade6736da443c27a"
+    },
+    "icons/folder.svg": {
+      "bytes": 421,
+      "sha256": "dc51fe8fbff9ca3db309b8a795913258ac7b075b6a0872de9667dca7b3479934"
+    },
+    "icons/grid-2x2.svg": {
+      "bytes": 390,
+      "sha256": "070e8be3a046e1913f00c3e2f56b95197e31ddce7a09ff53c18a35097b906d67"
+    },
+    "icons/headphones.svg": {
+      "bytes": 430,
+      "sha256": "a3fecb3d748ada097d045cd132786cd914e9b56842d7f31dae061c60d7b213c6"
+    },
+    "icons/inbox.svg": {
+      "bytes": 465,
+      "sha256": "689200949ad2c56f03417f40e65c7f6439b8211858fc57cd8b9bfcfa87bb05a5"
+    },
+    "icons/info.svg": {
+      "bytes": 371,
+      "sha256": "90c57ca31b64221974a4c52102b25a3a0d69430038d83bdc16aba57335730eb5"
+    },
+    "icons/layers.svg": {
+      "bytes": 589,
+      "sha256": "9abd99c649d3688cfd4f991efbabf9e654784b88a4ef3f0ec976fde709613d9e"
+    },
+    "icons/loader-circle.svg": {
+      "bytes": 337,
+      "sha256": "4b2a73bdd3b99eaed7fd93388e3f1b332e83613e6fe7c3de452317a0cc8cb4f3"
+    },
+    "icons/lock.svg": {
+      "bytes": 386,
+      "sha256": "f19ba8a68f86646f13ab0ff51b553d18a25c903557b0745b7b3cfe27d527ac21"
+    },
+    "icons/maximize-2.svg": {
+      "bytes": 392,
+      "sha256": "37af62e410d9139c367384993f25beaddd1f7f3f90d7e952423d77307590d735"
+    },
+    "icons/minus.svg": {
+      "bytes": 310,
+      "sha256": "cdf4f35af2c271631959b858645e65901a8ae13fd0fbad31369dc80de007c8f9"
+    },
+    "icons/monitor.svg": {
+      "bytes": 426,
+      "sha256": "0fc6756ceeacf2f5f9ff540b455407e14a9b804db803c998f197cced4a9635b1"
+    },
+    "icons/moon.svg": {
+      "bytes": 411,
+      "sha256": "b9e73e43df7fdcafe014841809a0b8225c5a8cacc95db70f42485c2ee87faced"
+    },
+    "icons/mouse-pointer.svg": {
+      "bytes": 453,
+      "sha256": "fde039c5af52463560726af4ec11df1ab1593cfbafa6fcf6899bd222c5bfb4ca"
+    },
+    "icons/music.svg": {
+      "bytes": 428,
+      "sha256": "e6c0fbef8aa61286d5f44ca222fdbd28c3db5123e15d7b80259b1390baade724"
+    },
+    "icons/pause.svg": {
+      "bytes": 391,
+      "sha256": "c0673116ec0a44c5178168a4bf792efa2c6c2c12a06e967ea0b2bb70aea2957c"
+    },
+    "icons/pencil.svg": {
+      "bytes": 456,
+      "sha256": "4b53b199eab6393c94cf875da72870250e0d294bbef4557d712986c850cd7afe"
+    },
+    "icons/play.svg": {
+      "bytes": 383,
+      "sha256": "672d2ed28e04c3fb0651ddd67d782fce8f77c5e9fcb823d6497b42775059939b"
+    },
+    "icons/plus.svg": {
+      "bytes": 333,
+      "sha256": "6bb21e81495d6191439a3a2f67701e925cd72fe2a75b4878ade821f00186fc90"
+    },
+    "icons/refresh-cw.svg": {
+      "bytes": 475,
+      "sha256": "0fcf3f73f71843a23b1e77bc4043b0d34b09886a8b7c502bd07beed02a902c7f"
+    },
+    "icons/repeat.svg": {
+      "bytes": 426,
+      "sha256": "a5e026171bcb2c8183d34c998aa79d9d249fc0db99025fc09d8fccb8ff13c670"
+    },
+    "icons/rotate-cw.svg": {
+      "bytes": 381,
+      "sha256": "769000cd6353a08c81a774125c34d87294d9a3b0e25a2bd4ddabebee5bfff2c3"
+    },
+    "icons/search.svg": {
+      "bytes": 354,
+      "sha256": "60935f2aecf9815f7e62d1502b52822d63540fd0c9b7d9e99396325616bcfef8"
+    },
+    "icons/settings.svg": {
+      "bytes": 667,
+      "sha256": "32f18224abf1f360ac4963601b05995fcf5afc66ea057f30c5d01ca0a544b735"
+    },
+    "icons/skip-back.svg": {
+      "bytes": 417,
+      "sha256": "c74d2dc008a36c483f6f5c069d144a528e530d4551ab4dd19aeca976e17b7a7a"
+    },
+    "icons/skip-forward.svg": {
+      "bytes": 418,
+      "sha256": "5d9281b3e725a7b5d85a8eb52f9cb1e4837ec3c7390b3b9f1dd2c6165b1e6f0b"
+    },
+    "icons/sliders-horizontal.svg": {
+      "bytes": 513,
+      "sha256": "7c66d6d568e078b64b242ef06205fad321e5d8d7073e6d89ea99cd529d04df57"
+    },
+    "icons/square.svg": {
+      "bytes": 340,
+      "sha256": "117001474b5e42535c72999a10ec31d3083e91fd88b976825d999e320112df8e"
+    },
+    "icons/sun.svg": {
+      "bytes": 561,
+      "sha256": "d7f259df7c3d6bf6416399f5fc0f24dfabb7d5cc01e839f629c577671ccbcf70"
+    },
+    "icons/trash-2.svg": {
+      "bytes": 469,
+      "sha256": "109094f118cc7700155248c20d7c2cf464ba97b6145e2ad0910657de90a80a23"
+    },
+    "icons/unlock.svg": {
+      "bytes": 387,
+      "sha256": "d93844f09149f9e593143c1ee960832f0ad7f430ebac1e5e297a7f18787bfe4c"
+    },
+    "icons/volume-2.svg": {
+      "bytes": 557,
+      "sha256": "5d3ca682baad250e099c1c9d924ae27d2808ba8e8f7380c4bf6d8d2ef37bf99d"
+    },
+    "icons/volume-x.svg": {
+      "bytes": 524,
+      "sha256": "ba0b0d9da665825a3d7eb03bfd3a9c91968e2e4b769ec50994c3db959fffc796"
+    },
+    "icons/x.svg": {
+      "bytes": 334,
+      "sha256": "e097d5cbc9cd8038d92702df116596753baf9bcefeecf70b9fd62b1a8a91082c"
+    },
+    "js/cse-theme-init.js": {
+      "bytes": 470,
+      "sha256": "2651fd18095a15f90efbb6b0c0f54108282e9f8b33fcba39350915f10e13086b"
+    },
+    "js/cse-theme.js": {
+      "bytes": 16422,
+      "sha256": "26bb2afe3aa2a28b5dd2fe7a385c9d2c46bf1d9d6826bedb6fb8ce97e10713c5"
+    },
+    "js/react/controls.d.ts": {
+      "bytes": 2795,
+      "sha256": "dbfef8fb0f44ba1cbff44b4f9a2fb9b941cc9021e8e1b88bd7419f142ef0bd8c"
+    },
+    "js/react/index.d.ts": {
+      "bytes": 971,
+      "sha256": "57a605b801cfc459a7a49aabcb85c3ed99208f38866d9d77cc4dbed2af4f1ef7"
+    },
+    "js/react/index.js": {
+      "bytes": 28987,
+      "sha256": "bf4b96ffe0088028de2dd4d454a62394b2f3afb87bcd1050aab8a25eee25c002"
+    },
+    "js/react/media.d.ts": {
+      "bytes": 1214,
+      "sha256": "682e746590fdb26cc3ebb7472986136694a44e8b27ef30033727a7ba420f0607"
+    },
+    "js/react/surfaces.d.ts": {
+      "bytes": 1757,
+      "sha256": "202cc15b9aa43c222211398fb67e69e6ad596f4e3cb857baf8e213976e6f8b4d"
+    },
+    "js/react/types.d.ts": {
+      "bytes": 900,
+      "sha256": "bd4ab46d577b56a1f9dd81ce429b7761eb068e890bb5fdc5a0ee323241d30fae"
+    },
+    "png/cse-appicon-dark-1024.png": {
+      "bytes": 35670,
+      "sha256": "98e015d6e3230c5d8bd625fc2b238d91074b7bd501e9473ee5480f1e5aea1fa5"
+    },
+    "png/cse-appicon-dark-180.png": {
+      "bytes": 5617,
+      "sha256": "8eec645fdfb6be0b0be1daa9b38d9411fb77efe7ed28288afb4b1044980977d6"
+    },
+    "png/cse-appicon-dark-512.png": {
+      "bytes": 16955,
+      "sha256": "df5533dbd9a521b4d434f7d252c2224a3c47ffbdff4a674750cf66ad099a23ab"
+    },
+    "png/cse-appicon-dark-64.png": {
+      "bytes": 2157,
+      "sha256": "e5d9660d038a72c25fb7872c789ed3410e1ed7b81e4b12fda577f214c4efb2d3"
+    },
+    "png/cse-appicon-light-1024.png": {
+      "bytes": 34986,
+      "sha256": "b748b0356de5da0595ebc563f1674e5df072f73b597c31c9f1b3a85408d0ced2"
+    },
+    "png/cse-appicon-light-180.png": {
+      "bytes": 5554,
+      "sha256": "f3e1b4acab1c65974a5ab5988c0be5405d37c0e25bf9dc724dd05d82915e5647"
+    },
+    "png/cse-appicon-light-512.png": {
+      "bytes": 16714,
+      "sha256": "298ac3f81ed49d542d05555bc949142fff164361bf6a4e254afc8cb530888038"
+    },
+    "png/cse-appicon-light-64.png": {
+      "bytes": 2157,
+      "sha256": "ab3943e944ca1a17a20054a5232b94ca702b7a6c892bda2fe0e2889b9884ff26"
+    },
+    "png/cse-mark-dark-1024.png": {
+      "bytes": 33058,
+      "sha256": "854c90586c24da4a810621d5d3dea70b7e66323433d4b31286a16956a17d8b55"
+    },
+    "png/cse-mark-dark-256.png": {
+      "bytes": 7537,
+      "sha256": "2dd81eb6abe42d0d856c85cb90baa805d74f296f32b3a762d84d442fa416eac9"
+    },
+    "png/cse-mark-light-1024.png": {
+      "bytes": 33112,
+      "sha256": "66033fa65e7b78d360d42215f61ebffa8e4c77a7e7c281a0a319158af04113cf"
+    },
+    "png/cse-mark-light-256.png": {
+      "bytes": 7564,
+      "sha256": "56cebcab66728c717bac4e6dcfae04e5372fefdcfb523a0e75d62e37efd9ab6a"
+    },
+    "png/favicon-16.png": {
+      "bytes": 336,
+      "sha256": "166074cc79f314b26b08b077891aff3f6ba81d28fb14fba64dc0bd8cd9d949f3"
+    },
+    "png/favicon-32.png": {
+      "bytes": 577,
+      "sha256": "c10be31e5aa37732dac0e4ca56305a0961df7ea786b3ab43046df6f0f8459433"
+    },
+    "print/cse-grid-pad-a4.pdf": {
+      "bytes": 19106,
+      "sha256": "94e06ece91fe4896c93c033c807e4b0912af0312e7268c76fa86c461e3663a1f"
+    },
+    "print/cse-grid-pad-letter.pdf": {
+      "bytes": 19258,
+      "sha256": "c04e73d9ee6e1198ca65cd4ab3fbf0961d715a2ad7d9dde8fa9a460fa657b411"
+    },
+    "standalone/plan.html": {
+      "bytes": 216842,
+      "sha256": "92d614123d4b52901b5cd582f96cd4efa5e2b8f9e850f9d3739a5f6db830911f"
+    },
+    "standalone/prototype.html": {
+      "bytes": 213643,
+      "sha256": "7174be7d8a9da8bd1689715c627769d7368db7e48f0cef51c256f36f4b91c68a"
+    },
+    "standalone/report.html": {
+      "bytes": 214754,
+      "sha256": "7c35326b26763e79402220cb68c7154a66fae47e186508161d637eba83234760"
+    },
+    "svg/cse-appicon-dark.svg": {
+      "bytes": 1675,
+      "sha256": "36c0f64bd812cfe358d19635e67a52ebd034efc70f454584c68c30b6cee64921"
+    },
+    "svg/cse-appicon-light.svg": {
+      "bytes": 1675,
+      "sha256": "1aa607af1a3adddf4b89a770088a08d821682768d8373f234ef4bd68b77c3807"
+    },
+    "svg/cse-construction.svg": {
+      "bytes": 6422,
+      "sha256": "e7a178b875365e6f2066b25f01b2eed6dc46dc2757d9bb6cec6f092f149bee08"
+    },
+    "svg/cse-grid-pad-a4.svg": {
+      "bytes": 34482,
+      "sha256": "70658a487cc82836978eecb4e3a8887af9ee08977ca4b312556066cae3c13196"
+    },
+    "svg/cse-grid-pad-letter.svg": {
+      "bytes": 34575,
+      "sha256": "998ab92478f893a971c3f9c6141eebb614cbc2512395262bcf53762bb32bcf6c"
+    },
+    "svg/cse-lockup-compact-dark.svg": {
+      "bytes": 26260,
+      "sha256": "d97f6b81afdcda724b5589ff8153097bfc96dfe2f2736524ca226f92d2443d14"
+    },
+    "svg/cse-lockup-compact-light.svg": {
+      "bytes": 26260,
+      "sha256": "d1ba7d9f77541bd9bb8c8d1f3c874e1e5dd1eac0d0ab94e8fa67362f46d9b4d0"
+    },
+    "svg/cse-lockup-compact-mono-charcoal.svg": {
+      "bytes": 26260,
+      "sha256": "95c4e2a3c449c4c3ea435cb7d54414b333a4d49c727883131b01e330941c7eae"
+    },
+    "svg/cse-lockup-compact-mono-ivory.svg": {
+      "bytes": 26260,
+      "sha256": "c745a7a98ff9cae43e8d60fbf9b215384de0f701f18dd0ce849865bb177ade0a"
+    },
+    "svg/cse-lockup-horizontal-dark.svg": {
+      "bytes": 26480,
+      "sha256": "603f79fa91ba96237a2a35f09c1297fca9f884cb1ef6bc05dd6d6306b99e17de"
+    },
+    "svg/cse-lockup-horizontal-light.svg": {
+      "bytes": 26480,
+      "sha256": "e4bf8486818fccbc6017d3585de683807ec0269b1e23224dbba93677f0228d8f"
+    },
+    "svg/cse-lockup-horizontal-mono-charcoal.svg": {
+      "bytes": 26480,
+      "sha256": "6604906211a0ad447c14a3de7f05160929eac494955edf5ac3b47521a430cf8e"
+    },
+    "svg/cse-lockup-horizontal-mono-ivory.svg": {
+      "bytes": 26480,
+      "sha256": "4a6ba662af996493ab10b5a1dd8c6d0e08c82915681368154c5ebda7853650a4"
+    },
+    "svg/cse-lockup-stacked-dark.svg": {
+      "bytes": 28932,
+      "sha256": "a712de073dde89e30ff44c044912cc2716b8347378c72c5ab5022208cec2e2a2"
+    },
+    "svg/cse-lockup-stacked-light.svg": {
+      "bytes": 28932,
+      "sha256": "3ad9feaddb79bf6905c3738ba33273ea4609ccf7b5f34193f72c00937a2c221f"
+    },
+    "svg/cse-lockup-stacked-mono-charcoal.svg": {
+      "bytes": 28932,
+      "sha256": "e60d120fb69a0e30ca291714159dd0c455f011dd40c6da8b7022edfd43de66c9"
+    },
+    "svg/cse-lockup-stacked-mono-ivory.svg": {
+      "bytes": 28932,
+      "sha256": "d510f9bf1ad6e776e5210fb8fbc646f5aefb4b11c84ee241c3fb8328c96c7930"
+    },
+    "svg/cse-mark-dark.svg": {
+      "bytes": 1567,
+      "sha256": "fcbfe3ac6466dec395ce17f0b5770777ccb305ef207c7e693e643da9f03b8900"
+    },
+    "svg/cse-mark-light.svg": {
+      "bytes": 1567,
+      "sha256": "4c69acc1f6d70db136112a938487b5d7c47f2a3d52c2635198fab09bb6e70a54"
+    },
+    "svg/cse-mark-mono-charcoal.svg": {
+      "bytes": 1567,
+      "sha256": "9be0f2c8190e68b6701e939692e26bb26065a1b7375928e675f26386fbe47a96"
+    },
+    "svg/cse-mark-mono-ivory.svg": {
+      "bytes": 1567,
+      "sha256": "30d20da24b96509bf7b2fb155989262ad99e1683a4bd6782780e52f3ddeebd91"
+    },
+    "svg/cse-micro-dark.svg": {
+      "bytes": 738,
+      "sha256": "e13d42183372c50a36d242a3c02d0f900d2afaf8711df580df557f3f1a1f04ee"
+    },
+    "svg/cse-micro-light.svg": {
+      "bytes": 738,
+      "sha256": "8013bb9143b08ab91d617dfa20c95b64976dcf659af9f8f10e4b11a8be02c817"
+    },
+    "svg/favicon.svg": {
+      "bytes": 738,
+      "sha256": "8013bb9143b08ab91d617dfa20c95b64976dcf659af9f8f10e4b11a8be02c817"
+    },
+    "tokens.json": {
+      "bytes": 16396,
+      "sha256": "b6adbf31a0c1284daa2ab36f8be2932b58b09003630c597e4b749020cc6a39ba"
+    }
+  },
+  "licenses": {
+    "Excalifont": "LICENSES/Excalifont-LICENSE.txt",
+    "IBM Plex Sans": "LICENSES/IBMPlexSans-LICENSE.txt",
+    "JetBrains Mono": "LICENSES/JetBrainsMono-LICENSE.txt",
+    "Lucide Icons": "LICENSES/Lucide-LICENSE.txt",
+    "Open Cherry": "LICENSES/OpenCherry-LICENSE.txt"
+  },
+  "name": "@ctrl-shift-eng/cse-kit",
+  "sourceCommit": "5ac6f097a4e60e244a8bb86a152ab35a2176d38c",
+  "version": "1.0.1"
+}
