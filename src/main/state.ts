@@ -58,3 +58,13 @@ export function tabsFile(state: string): string {
 export function pluginsDir(state: string): string {
 	return join(state, "plugins");
 }
+
+/** Files staged for uploads (stage_browser_file, inline upload files): cleared when the daemon starts. */
+export function stagedDir(state: string): string {
+	return join(state, "staged");
+}
+
+/** Recordings of what a person does in a tab (pageRecorder.ts). */
+export function recordingsDir(state: string): string {
+	return join(state, "recordings");
+}

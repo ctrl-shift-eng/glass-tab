@@ -50,6 +50,12 @@ export const BROWSER_ERRORS = [
 	"detached",
 	"timeout",
 	"busy",
+	/** A ref from an earlier page or an earlier start of the tab. Take a new snapshot. */
+	"stale-ref",
+	/** The element a ref or selector named is gone, hidden or not there. */
+	"no-element",
+	/** The configured policy refuses the call (cookies, local file uploads). */
+	"refused",
 	"invalid",
 	"unsupported",
 	"failed",
