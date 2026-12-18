@@ -23,7 +23,7 @@
 import { createHmac } from "node:crypto";
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { extname, join, resolve, sep } from "node:path";
+import { basename, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { errorText, TAB_ID } from "../domain/browser.js";
 import { allowedOrigins, type Route, sendJson } from "./mcpServer.js";
@@ -165,6 +165,19 @@ export function assetPath(
 		return { problem: "missing" };
 	}
 	return { file };
+}
+
+/**
+ * How the dashboard names a downloaded file by default, so the table never shows machine or temp paths: the
+ * path relative to the GlassTab home with `/` separators (`downloads/report.txt`), or only the file's name
+ * when it lies outside the home. The full path stays in the snapshot for the dashboard's `Copy path`. Pure.
+ */
+export function downloadDisplayPath(home: string, path: string): string {
+	if (!path) return "";
+	const rel = relative(resolve(home), resolve(path));
+	if (rel && rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel))
+		return rel.split(sep).join("/");
+	return basename(path);
 }
 
 /** What the dashboard reads and does: the daemon's registries (daemon.ts), or fakes in tests. */

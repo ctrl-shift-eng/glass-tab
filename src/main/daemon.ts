@@ -44,7 +44,7 @@ import {
 } from "./serverFile.js";
 import { serverIdentity } from "./serverId.js";
 import { downloadsLog, ensureStateDir, itemsDir, logsDir, runsDir, tabsFile } from "./state.js";
-import { type StatusPort, statusLink, statusRoutes } from "./status.js";
+import { downloadDisplayPath, type StatusPort, statusLink, statusRoutes } from "./status.js";
 import { ItemStore } from "./store.js";
 import { TabLogs } from "./tabLogs.js";
 import { Tabs } from "./tabs.js";
@@ -391,7 +391,9 @@ export async function startDaemon(
 			diagnostics: host.getDiagnostics(),
 			runs: pageRuns.listRuns({ limit: 20 }),
 			recordings: Array.isArray(saved.recordings) ? saved.recordings : [],
-			downloads: logs.downloads(20),
+			downloads: logs
+				.downloads(20)
+				.map((d) => ({ ...d, displayPath: downloadDisplayPath(home, d.path) })),
 			logs: logs.tabs().slice(0, 30),
 			statusUrl: statusUrl(),
 		};

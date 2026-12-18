@@ -282,6 +282,31 @@ body.gt {
 	flex-shrink: 0;
 }
 
+/* Footer segments break only between each other, so no word is left alone on a line. */
+.gt-footer-line {
+	display: inline-flex;
+	flex-wrap: wrap;
+	column-gap: 0.35em;
+}
+
+.gt-keep {
+	white-space: nowrap;
+	overflow-wrap: normal;
+}
+
+/* Disabled buttons: a solid neutral surface, a dashed hairline and muted ink at full opacity, instead of the
+ * kit's faded whole button, so the label stays legible in both themes. */
+.gt .cse-btn:disabled,
+.gt .cse-btn:disabled:hover,
+.gt .cse-btn:disabled:active {
+	opacity: 1;
+	background-color: var(--cse-surface-2);
+	border-color: var(--cse-line-strong);
+	border-style: dashed;
+	color: var(--cse-ink-muted);
+	cursor: not-allowed;
+}
+
 @media (max-width: 720px) {
 	.gt-header {
 		position: static;

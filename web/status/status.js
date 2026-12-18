@@ -560,6 +560,24 @@
 		interrupted: ["Interrupted", "signal"],
 	};
 
+	/** The path the table shows: relative to the GlassTab home, never the machine's full path. */
+	function downloadPath(x) {
+		if (x.displayPath) return x.displayPath;
+		const parts = String(x.path || "").split(/[\\/]/);
+		return parts[parts.length - 1] || x.name || "";
+	}
+
+	/** Copies a download's full path on request; the table never shows it. */
+	async function copyPath(x) {
+		try {
+			if (!navigator.clipboard) throw new Error("the clipboard is not available here");
+			await navigator.clipboard.writeText(x.path);
+			notice(`copied the full path of ${x.name}`, "info");
+		} catch (error) {
+			notice(`could not copy the path: ${error.message}`, "error");
+		}
+	}
+
 	function renderDownloads(d) {
 		const downloads = d.downloads || [];
 		fill(
@@ -573,7 +591,7 @@
 								cell: function main(x) {
 									return el("div", { className: "gt-cell-main" }, [
 										el("span", { text: x.name }),
-										el("span", { className: "gt-url", text: x.path }),
+										el("span", { className: "gt-url", text: downloadPath(x) }),
 									]);
 								},
 							},
@@ -591,6 +609,19 @@
 								cell: (x) => el("span", { className: "gt-mono", text: x.tabId }),
 							},
 							{ label: "When", cell: (x) => time(x.at) },
+							{
+								label: "Actions",
+								className: "gt-actions-cell",
+								cell: function actions(x) {
+									return el("div", { className: "gt-actions" }, [
+										x.path
+											? button("Copy path", () => copyPath(x), {
+													label: `Copy the full path of ${x.name}`,
+												})
+											: null,
+									]);
+								},
+							},
 						],
 						downloads,
 						"Downloads",

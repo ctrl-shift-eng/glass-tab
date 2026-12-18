@@ -10,6 +10,7 @@ import {
 	assetPath,
 	cookieOf,
 	csrfProblem,
+	downloadDisplayPath,
 	KIT_DIR,
 	loginToken,
 	type StatusPort,
@@ -237,6 +238,21 @@ describe("status helpers", () => {
 			rmSync(root, { recursive: true, force: true });
 			rmSync(outside, { recursive: true, force: true });
 		}
+	});
+
+	it("shows a download's path relative to the home, or only its name outside it", () => {
+		const home = join(tmpdir(), "glasstab-home");
+		assert.equal(
+			downloadDisplayPath(home, join(home, "downloads", "report.txt")),
+			"downloads/report.txt",
+		);
+		assert.equal(downloadDisplayPath(home, join(home, "..foo.txt")), "..foo.txt");
+		assert.equal(
+			downloadDisplayPath(home, join(tmpdir(), "elsewhere", "report.csv")),
+			"report.csv",
+		);
+		assert.equal(downloadDisplayPath(home, join(home, "..", "sibling", "a.zip")), "a.zip");
+		assert.equal(downloadDisplayPath(home, ""), "");
 	});
 });
 
