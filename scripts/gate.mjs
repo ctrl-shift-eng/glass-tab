@@ -107,15 +107,24 @@ function packCheck() {
 	const result = exec(npm, ["pack", "--dry-run", "--json", "--ignore-scripts"]);
 	if (result.status !== 0) return result;
 	let files;
+	let packed;
 	try {
 		const parsed = JSON.parse(result.stdout);
-		files = parsed[0].files.map(function pathOf(file) {
+		packed = parsed[0].files;
+		files = packed.map(function pathOf(file) {
 			return file.path;
 		});
 	} catch (error) {
 		return { status: 1, output: `could not parse npm pack output: ${error}\n${result.output}` };
 	}
 	const problems = [];
+	// The CLI is the package's bin: it ships executable (0755).
+	const cli = packed.find(function isCli(file) {
+		return file.path === "dist/cli.js";
+	});
+	if (cli && cli.mode !== 0o755) {
+		problems.push(`dist/cli.js has mode 0${(cli.mode ?? 0).toString(8)}, not 0755`);
+	}
 	for (const required of [
 		"dist/cli.js",
 		"dist/index.js",

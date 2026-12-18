@@ -26,6 +26,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { basename, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { errorText, TAB_ID } from "../domain/browser.js";
+import { RECORDING_LIMITS } from "../domain/browserRecording.js";
 import { allowedOrigins, type Route, sendJson } from "./mcpServer.js";
 import { PROFILE_ID } from "./profiles.js";
 import { tokenMatches } from "./serverFile.js";
@@ -388,7 +389,7 @@ export function statusRoutes(options: StatusOptions): Array<Route> {
 				const operation = body.operation;
 				if (operation !== "start" && operation !== "stop")
 					throw new StatusError(400, "operation must be start or stop");
-				const name = optionalText(body, "name", 120);
+				const name = optionalText(body, "name", RECORDING_LIMITS.name);
 				return port.recording(tabId, operation, name);
 			}
 		}

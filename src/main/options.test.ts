@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { join, resolve } from "node:path";
+import { isAbsolute, join, resolve } from "node:path";
 import { after, describe, it } from "node:test";
 import { tempDir } from "./fakes.test.js";
 import {
@@ -74,6 +74,23 @@ describe("parseDaemonOptions", () => {
 		assert.equal(options.policy.allowCookies, true);
 		assert.equal(options.policy.allowLocalUploads, true);
 		assert.equal(options.headless, true);
+	});
+
+	it("resolves GLASSTAB_UPLOAD_DIRS to absolute directories, once each", () => {
+		const options = parseDaemonOptions(["--upload-dir", "up"], {
+			GLASSTAB_UPLOAD_DIRS: ["up", "rel/dir", "/abs/dir", "./rel/dir"].join(":"),
+		});
+		assert.deepEqual(options.policy.uploadDirs, [
+			resolve("up"),
+			resolve("rel/dir"),
+			resolve("/abs/dir"),
+		]);
+		for (const dir of options.policy.uploadDirs) assert.ok(isAbsolute(dir), dir);
+		// What daemon.json keeps reads back the same from any working directory.
+		assert.deepEqual(
+			parseDaemonOptions(daemonArgs(options), {}).policy.uploadDirs,
+			options.policy.uploadDirs,
+		);
 	});
 
 	it("refuses bad ports, missing values and unknown options, unless rest takes them", () => {

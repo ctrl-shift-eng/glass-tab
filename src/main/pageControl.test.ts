@@ -477,7 +477,43 @@ describe("upload paths", () => {
 				resolveUploadPath(join(t.dir, "outside.txt"), policy),
 				isRefused(/--upload-dir/),
 			);
-			await assert.rejects(resolveUploadPath(t.allowed, policy), /not a regular file/);
+			await assert.rejects(resolveUploadPath(t.allowed, policy), isRefused(/--upload-dir/));
+			await assert.rejects(
+				resolveUploadPath(join(t.allowed, "nested"), policy),
+				/not a regular file/,
+			);
+		} finally {
+			t.done();
+		}
+	});
+
+	it("says nothing of host paths outside an --upload-dir", async () => {
+		const t = tree();
+		const policy = { allowLocalUploads: false, uploadDirs: [t.allowed] };
+		try {
+			// A missing path outside: refused, not "does not exist".
+			await assert.rejects(
+				resolveUploadPath(join(t.dir, "missing.txt"), policy),
+				isRefused(/--upload-dir/),
+			);
+			await assert.rejects(
+				resolveUploadPath(join(t.allowed, "..", "missing", "deeper.txt"), policy),
+				isRefused(/--upload-dir/),
+			);
+			// A directory outside: refused, not "not a regular file".
+			await assert.rejects(resolveUploadPath(t.dir, policy), isRefused(/--upload-dir/));
+			// Inside, a missing file is still named missing, and a regular file is taken.
+			await assert.rejects(
+				resolveUploadPath(join(t.allowed, "missing.txt"), policy),
+				(error: unknown) => {
+					assert.ok(error instanceof BrowserError);
+					assert.equal(error.code, "invalid");
+					assert.match(error.message, /does not exist/);
+					return true;
+				},
+			);
+			const inside = await resolveUploadPath(join(t.allowed, "inside.txt"), policy);
+			assert.equal(readFileSync(inside, "utf8"), "in");
 		} finally {
 			t.done();
 		}
@@ -493,6 +529,10 @@ describe("upload paths", () => {
 			await assert.rejects(
 				resolveUploadPath(join(t.allowed, "inside.txt"), missing),
 				isRefused(/--upload-dir/),
+			);
+			await assert.rejects(
+				resolveUploadPath(join(t.dir, "link-to-allowed", "missing.txt"), policy),
+				/does not exist/,
 			);
 		} finally {
 			t.done();

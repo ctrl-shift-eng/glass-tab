@@ -14,7 +14,7 @@ import type { RecordingArgs } from "../domain/browserAdvanced.js";
 import type { Obj } from "../domain/browserOps.js";
 import { VERSION } from "../index.js";
 import { installBrowser } from "./browserInstall.js";
-import { findChrome, startChrome } from "./chrome.js";
+import { findChrome, mainBrowserPid, startChrome } from "./chrome.js";
 import { browserTools } from "./mcpBrowser.js";
 import { itemTools } from "./mcpItems.js";
 import { logTools } from "./mcpLogs.js";
@@ -34,7 +34,13 @@ import { PageControls } from "./pageControl.js";
 import { browserRunTabs, PageRuns } from "./pageRuns.js";
 import { browserTabPort, PluginHost } from "./pluginHost.js";
 import { explainStoppedTab, PROFILE_IDLE_MS, ProfileChromes } from "./profileChromes.js";
-import { createProfile, DEFAULT_PROFILE, hasProfile, listProfiles } from "./profiles.js";
+import {
+	createProfile,
+	DEFAULT_PROFILE,
+	hasProfile,
+	listProfiles,
+	profileDir,
+} from "./profiles.js";
 import {
 	DAEMON_FLAG,
 	ensureToken,
@@ -49,7 +55,7 @@ import { ItemStore } from "./store.js";
 import { TabLogs } from "./tabLogs.js";
 import { Tabs } from "./tabs.js";
 import { readTabs, type SavedTab, savedProfile, TabsSaver, unopened } from "./tabsFile.js";
-import { focusTab, tabsWindowPort, WindowControl } from "./window.js";
+import { focusTabById, type TabFocusPort, tabsWindowPort, WindowControl } from "./window.js";
 
 /** Closed tabs' logs are swept this often. */
 const SWEEP_MS = 60 * 60 * 1000;
@@ -305,6 +311,15 @@ export async function startDaemon(
 		return statusLink(mcp?.port ?? options.port, token);
 	}
 
+	/** Focusing a tab: the window raise needs the Chrome process of the tab's profile. */
+	const tabFocus: TabFocusPort = {
+		focus: (id) => tabs.focus(id),
+		profileOf: (id) => tabs.profileOf(id),
+		browserCdp: (profile) => tabs.browserCdp(profile),
+		targetId: (id) => tabs.handle(id).targetId,
+		browserPid: (profile) => mainBrowserPid(profileDir(home, profile)),
+	};
+
 	const tools: ReadonlyArray<Tool> = [
 		...tabTools(tool, {
 			list: (profile) => tabs.list(profile),
@@ -312,10 +327,7 @@ export async function startDaemon(
 			open: (url, openOptions) => tabs.open(url, openOptions),
 			close: (id) => tabs.close(id),
 			async focus(id) {
-				tabs.focus(id);
-				if (options.headless) return;
-				const cdp = tabs.browserCdp(tabs.profileOf(id));
-				if (cdp) await focusTab(cdp, tabs.handle(id).targetId).catch(() => null);
+				await focusTabById(tabFocus, id, { headless: options.headless });
 			},
 			setWindowSize: (size) => windowControl.set(size),
 			statusUrl,
@@ -402,11 +414,7 @@ export async function startDaemon(
 	const statusPort: StatusPort = {
 		snapshot: statusData,
 		async focusTab(id) {
-			tabs.focus(id);
-			if (!options.headless) {
-				const cdp = tabs.browserCdp(tabs.profileOf(id));
-				if (cdp) await focusTab(cdp, tabs.handle(id).targetId).catch(() => null);
-			}
+			await focusTabById(tabFocus, id, { headless: options.headless });
 			return { focused: id };
 		},
 		async closeTab(id) {

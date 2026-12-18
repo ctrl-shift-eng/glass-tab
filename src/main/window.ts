@@ -350,6 +350,37 @@ export async function focusTab(
 	return { activated, ...(window ? { windowId: window.windowId } : {}), ...raise };
 }
 
+/** What focusing a tab by its id needs: the tabs (tabs.ts) and each profile's Chrome process (chrome.ts). */
+export interface TabFocusPort {
+	/** Marks the tab as the one in front. */
+	focus(id: string): void;
+	profileOf(id: string): string;
+	browserCdp(profile: string): CdpPort | null;
+	targetId(id: string): string;
+	/** Chrome's own process on a profile (chrome.ts `mainBrowserPid` on its profile directory), or null. */
+	browserPid(profile: string): number | null;
+}
+
+/**
+ * Focuses tab `id`: marks it in front, then, with a window to show, brings it to the front of its window and asks
+ * the desktop to raise Chrome's own process. Never throws for a browser or desktop that will not do it.
+ */
+export async function focusTabById(
+	port: TabFocusPort,
+	id: string,
+	options: { headless?: boolean; platform?: NodeJS.Platform; run?: RunCommand } = {},
+): Promise<FocusResult | null> {
+	port.focus(id);
+	if (options.headless) return null;
+	const profile = port.profileOf(id);
+	const cdp = port.browserCdp(profile);
+	if (!cdp) return null;
+	const focusOptions: FocusOptions = { pid: port.browserPid(profile) };
+	if (options.platform) focusOptions.platform = options.platform;
+	if (options.run) focusOptions.run = options.run;
+	return await focusTab(cdp, port.targetId(id), focusOptions).catch(() => null);
+}
+
 // The control --------------------------------------------------------------------------------------------------
 
 /** A profile's Chrome that runs, as the window control sets its windows. */

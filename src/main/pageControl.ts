@@ -14,7 +14,7 @@
 
 import { mkdirSync, rmSync } from "node:fs";
 import { mkdir, mkdtemp, open, readFile, realpath, stat, writeFile } from "node:fs/promises";
-import { isAbsolute, join } from "node:path";
+import { isAbsolute, join, resolve as resolvePath } from "node:path";
 import { isRefused, type MaskedBody, type RefusedBody } from "../domain/bodyMask.js";
 import {
 	BROWSER_LIMITS,
@@ -1449,7 +1449,9 @@ export class StagedFiles {
  * A host path an upload names, as the policy allows it: refused unless local uploads are allowed or upload
  * directories are named. The path's links are followed (`realpath`) and it must be a regular file; with upload
  * directories only, it must be strictly inside one of them after their links are followed too, so `..` and a link
- * that leads out are refused. Answers the real path.
+ * that leads out are refused. A path outside every upload directory is refused before anything else is said of
+ * it, so the answer never tells whether a host path outside them exists or what kind of entry it is. Answers the
+ * real path.
  */
 export async function resolveUploadPath(
 	path: string,
@@ -1458,6 +1460,24 @@ export async function resolveUploadPath(
 	if (!policy.allowLocalUploads && policy.uploadDirs.length === 0)
 		throw new BrowserError("refused", LOCAL_UPLOAD_REFUSAL);
 	if (!isAbsolute(path)) throw new BrowserError("invalid", `${path} is not an absolute path`);
+	if (policy.allowLocalUploads) return await regularFile(path);
+	const roots = await uploadRoots(policy.uploadDirs);
+	let real: string;
+	try {
+		real = await realpath(path);
+	} catch {
+		const lexical = resolvePath(path);
+		if (!roots.some((root) => strictlyInside(root, lexical))) throw outsideUploadDirs(path);
+		throw new BrowserError("invalid", `${path} does not exist`);
+	}
+	if (!roots.some((root) => strictlyInside(root, real))) throw outsideUploadDirs(path);
+	const info = await stat(real);
+	if (!info.isFile()) throw new BrowserError("invalid", `${path} is not a regular file`);
+	return real;
+}
+
+/** The real path of `path`, which must exist and be a regular file. */
+async function regularFile(path: string): Promise<string> {
 	let real: string;
 	try {
 		real = await realpath(path);
@@ -1466,17 +1486,27 @@ export async function resolveUploadPath(
 	}
 	const info = await stat(real);
 	if (!info.isFile()) throw new BrowserError("invalid", `${path} is not a regular file`);
-	if (policy.allowLocalUploads) return real;
-	for (const dir of policy.uploadDirs) {
-		let root: string;
+	return real;
+}
+
+/** Each upload directory that exists, as written (resolved) and with its links followed. */
+async function uploadRoots(dirs: ReadonlyArray<string>): Promise<Array<string>> {
+	const roots: Array<string> = [];
+	for (const dir of dirs) {
 		try {
-			root = await realpath(dir);
-		} catch {
-			continue;
-		}
-		if (real !== root && isPathInside(root, real)) return real;
+			const real = await realpath(dir);
+			roots.push(resolvePath(dir), real);
+		} catch {}
 	}
-	throw new BrowserError(
+	return roots;
+}
+
+function strictlyInside(root: string, path: string): boolean {
+	return path !== root && isPathInside(root, path);
+}
+
+function outsideUploadDirs(path: string): BrowserError {
+	return new BrowserError(
 		"refused",
 		`${path} is outside the upload directories GlassTab was started with (--upload-dir)`,
 	);

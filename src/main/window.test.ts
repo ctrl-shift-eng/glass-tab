@@ -8,6 +8,7 @@ import {
 	applyWindowSize,
 	fitWindow,
 	focusTab,
+	focusTabById,
 	pageSizeOf,
 	parseWindowSize,
 	raiseCommand,
@@ -128,6 +129,57 @@ describe("Chrome windows over CDP", () => {
 		assert.match(result.reason ?? "", /xdotool/);
 		const noPid = await focusTab(chrome.cdp, target, {});
 		assert.deepEqual([noPid.activated, noPid.raised], [true, false]);
+	});
+});
+
+describe("focusing a tab by id", () => {
+	it("raises the Chrome process of the tab's own profile", async () => {
+		const chrome = new FakeChrome("A");
+		const target = chrome.seed("https://example.com");
+		const asked: Array<string> = [];
+		const focused: Array<string> = [];
+		const ran: Array<string> = [];
+		const port = {
+			focus: (id: string) => focused.push(id),
+			profileOf: (id: string) => (id === "t1" ? "work" : "default"),
+			browserCdp: (profile: string) => (profile === "work" ? chrome.cdp : null),
+			targetId: () => target,
+			browserPid(profile: string) {
+				asked.push(profile);
+				return 4321;
+			},
+		};
+		const result = await focusTabById(port, "t1", {
+			platform: "linux",
+			run: (command, args) => {
+				ran.push(`${command} ${args.join(" ")}`);
+				return { ok: true };
+			},
+		});
+		assert.deepEqual(focused, ["t1"]);
+		assert.deepEqual(asked, ["work"]);
+		assert.equal(result?.raised, true);
+		assert.deepEqual(ran, ["xdotool search --onlyvisible --pid 4321 windowactivate"]);
+		assert.ok(chrome.sent.includes(`Target.activateTarget ${target}`));
+	});
+
+	it("only marks the tab when headless or its browser is not running", async () => {
+		const focused: Array<string> = [];
+		let pidAsked = false;
+		const port = {
+			focus: (id: string) => focused.push(id),
+			profileOf: () => "default",
+			browserCdp: () => null,
+			targetId: () => "x",
+			browserPid() {
+				pidAsked = true;
+				return 1;
+			},
+		};
+		assert.equal(await focusTabById(port, "t1", { headless: true }), null);
+		assert.equal(await focusTabById(port, "t2"), null);
+		assert.deepEqual(focused, ["t1", "t2"]);
+		assert.equal(pidAsked, false);
 	});
 });
 

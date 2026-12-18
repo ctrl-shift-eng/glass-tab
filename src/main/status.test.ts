@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { request as httpRequest } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, beforeEach, describe, it } from "node:test";
+import { RECORDING_LIMITS } from "../domain/browserRecording.js";
 import { type RunningMcp, startMcpServer } from "./mcpServer.js";
 import {
 	assetPath,
@@ -427,6 +428,23 @@ describe("status API", () => {
 			["recording", "t1", "start", "Checkout"],
 			["recording", "t1", "stop", undefined],
 		]);
+	});
+
+	it("takes a recording name up to the recording limit (80 characters), the form's maxlength too", async () => {
+		const longest = "n".repeat(RECORDING_LIMITS.name);
+		const ok = await browserPost("/api/status/tabs/t1/recording", {
+			operation: "start",
+			name: longest,
+		});
+		assert.equal(ok.status, 200);
+		const tooLong = await browserPost("/api/status/tabs/t1/recording", {
+			operation: "start",
+			name: `${longest}n`,
+		});
+		assert.equal(tooLong.status, 400);
+		assert.deepEqual(calls, [["recording", "t1", "start", longest]]);
+		const html = readFileSync(join(WEB_DIR, "index.html"), "utf8");
+		assert.match(html, new RegExp(`id="record-name" maxlength="${RECORDING_LIMITS.name}"`));
 	});
 
 	it("runs profile, recording and run actions", async () => {

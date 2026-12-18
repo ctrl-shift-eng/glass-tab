@@ -1485,8 +1485,10 @@ export class Tabs {
 		}
 	}
 
+	/** Logs a finished request to the tab's log, without its headers (the log keeps no headers or bodies). */
 	private settle(tab: Tab, state: RequestState): void {
-		this.options.logs?.network(tab.id, { ...state.entry });
+		const { requestHeaders: _request, responseHeaders: _response, ...rest } = state.entry;
+		this.options.logs?.network(tab.id, rest);
 	}
 
 	private requestStarted(tab: Tab, p: CdpParams): void {

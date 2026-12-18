@@ -85,6 +85,12 @@ describe("raw CDP", () => {
 		assert.equal(cdpProblem("Network.getCookies", {}, ALLOW), null);
 		assert.equal(cdpProblem("Storage.getCookies", {}, ALLOW), null);
 		assert.equal(cdpProblem("Network.clearBrowserCookies", undefined, ALLOW), null);
+		// Params must be an object for every command, cookie commands allowed or not.
+		for (const params of ["x", 1, null, ["a"], true]) {
+			assert.equal(cdpProblem("Network.getCookies", params, ALLOW), "params must be an object");
+			assert.equal(cdpProblem("Storage.getCookies", params, BLOCK), "params must be an object");
+			assert.equal(cdpProblem("Page.reload", params, ALLOW), "params must be an object");
+		}
 	});
 
 	it("allows the tab's own domains", () => {

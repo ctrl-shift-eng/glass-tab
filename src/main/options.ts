@@ -102,12 +102,16 @@ export function parseDaemonOptions(
 		else if (rest) rest.push(arg);
 		else throw new UsageError(`unknown option ${arg}`);
 	}
+	const policy = controlPolicy(policyArgs, env);
+	// GLASSTAB_UPLOAD_DIRS may name relative directories: resolve them here, as daemon.json keeps them for a
+	// `glasstab restart` that may run from another working directory.
+	policy.uploadDirs = [...new Set(policy.uploadDirs.map((dir) => resolve(dir)))];
 	return {
 		home: home ?? stateDir(env),
 		port,
 		...(chrome !== undefined ? { chrome } : {}),
 		pluginsDirs,
-		policy: controlPolicy(policyArgs, env),
+		policy,
 		headless,
 		foreground,
 	};

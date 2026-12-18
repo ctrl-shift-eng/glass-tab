@@ -314,6 +314,11 @@ describe("Tabs: console, network, frames, dialogs", () => {
 		assert.equal(tabs.networkEntries(tab.id).entries[0]?.requestHeaders, undefined);
 		assert.equal(sink.networkEntries.length, 3);
 		assert.ok(!JSON.stringify(sink.networkEntries).includes(SAMPLE));
+		// The tab's log keeps no headers, not even masked ones.
+		for (const [, logged] of sink.networkEntries) {
+			assert.equal("requestHeaders" in logged, false);
+			assert.equal("responseHeaders" in logged, false);
+		}
 		tabs.dispose();
 	});
 

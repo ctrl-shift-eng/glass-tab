@@ -213,13 +213,13 @@ export function cdpProblem(
 	policy: Pick<ControlPolicy, "allowCookies">,
 ): string | null {
 	if (!str(method, 120)) return "method must be a protocol method name";
+	if (params !== undefined && !object(params)) return "params must be an object";
 	if (isCookieCommand(method)) return policy.allowCookies ? null : COOKIE_REFUSAL;
 	if (!GUEST_DOMAINS.test(method))
 		return `${method} is outside the domains a tab may use (Accessibility, CSS, DOM, Emulation, Input, IndexedDB, Network, Page, Runtime and the like)`;
 	if (HOST_COMMANDS.test(method)) return `${method} would reach past the tab; it is not allowed`;
 	if (method === "Input.dispatchDragEvent" && dragsFiles(params))
 		return "a drag may not carry files from this machine; use upload_browser_files";
-	if (params !== undefined && !object(params)) return "params must be an object";
 	return null;
 }
 
