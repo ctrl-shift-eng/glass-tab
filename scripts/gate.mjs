@@ -126,6 +126,7 @@ function packCheck() {
 		"dist/automation/glasstab-browser.d.ts",
 		"skills/gtab/SKILL.md",
 		"skills/page-plugin/SKILL.md",
+		"README.md",
 		"LICENSE",
 		"package.json",
 		...PACKAGED_WEB,
