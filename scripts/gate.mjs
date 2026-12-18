@@ -89,6 +89,8 @@ function packCheck() {
 		"dist/plugin.d.ts",
 		"dist/automation/glasstab-browser.js",
 		"dist/automation/glasstab-browser.d.ts",
+		"skills/gtab/SKILL.md",
+		"skills/page-plugin/SKILL.md",
 		"LICENSE",
 		"package.json",
 	]) {

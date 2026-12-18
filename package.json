@@ -43,7 +43,7 @@
 		"typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.automation.json --noEmit",
 		"lint": "biome check .",
 		"test": "npm run build:test && node scripts/run-tests.mjs",
-		"smoke": "npm run build && node test/smoke-browser.mjs && node test/smoke-plugin.mjs",
+		"smoke": "npm run build && node test/smoke-browser.mjs && node test/smoke-plugin.mjs && node test/smoke-mcp.mjs",
 		"provenance": "node scripts/check-provenance.mjs --root . --self-test",
 		"gate:light": "node scripts/gate.mjs --light",
 		"gate": "node scripts/gate.mjs"
