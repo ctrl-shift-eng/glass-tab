@@ -1,0 +1,7 @@
+# The pinned kit is checked by cse-kit check, not by the app lint.
+vendor/
+dist/
+.test-dist/
+node_modules/
+test/
+examples/

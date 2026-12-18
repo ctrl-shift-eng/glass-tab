@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.test-dist/
+coverage/
+tmp/
+*.tgz
+*.log
+*.tsbuildinfo
+.DS_Store
+.env*
+.glasstab/

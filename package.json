@@ -1,0 +1,50 @@
+{
+	"name": "glasstab",
+	"version": "0.1.0",
+	"description": "Local-first browser MCP server: share a persistent Chrome for Testing window between a person and an agent.",
+	"type": "module",
+	"license": "MIT",
+	"author": "Ctrl Shift Enterprises LLC",
+	"homepage": "https://ctrlshift.engineering",
+	"engines": {
+		"node": ">=22.0.0"
+	},
+	"bin": {
+		"glasstab": "./dist/cli.js"
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist/",
+		"skills/",
+		"examples/",
+		"README.md",
+		"LICENSE"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"build:test": "tsc -p tsconfig.json",
+		"typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.build.json --noEmit",
+		"lint": "biome check .",
+		"test": "npm run build:test && node scripts/run-tests.mjs",
+		"provenance": "node scripts/check-provenance.mjs --root . --self-test",
+		"gate:light": "node scripts/gate.mjs --light",
+		"gate": "node scripts/gate.mjs"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "^1.32.3",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@types/node": "^22.20.8",
+		"typescript": "^7.1.2"
+	}
+}
