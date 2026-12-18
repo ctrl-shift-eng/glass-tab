@@ -11,7 +11,10 @@
 //   <home>/window.json           the saved window size (window.ts)
 //   <home>/logs/tabs/<tabId>/    per-tab console and network logs (tabLogs.ts)
 //   <home>/downloads/            downloads, each in a folder of its own
-//   <home>/plugins/              user plugins (a later phase)
+//   <home>/plugins/              user page plugins, loaded at start (pluginLoader.ts)
+//   <home>/plugin-state/         what each plugin keeps between runs, per profile (pluginHost.ts)
+//   <home>/items/                what plugins save, and kept images (store.ts)
+//   <home>/runs/                 page action runs, one JSON file each (pageRuns.ts)
 
 import { mkdirSync } from "node:fs";
 import { homedir } from "node:os";
@@ -67,4 +70,19 @@ export function stagedDir(state: string): string {
 /** Recordings of what a person does in a tab (pageRecorder.ts). */
 export function recordingsDir(state: string): string {
 	return join(state, "recordings");
+}
+
+/** What page plugins save, and images an agent keeps (store.ts). */
+export function itemsDir(state: string): string {
+	return join(state, "items");
+}
+
+/** Page action runs, one file each (pageRuns.ts). */
+export function runsDir(state: string): string {
+	return join(state, "runs");
+}
+
+/** What each plugin keeps between runs (pluginHost.ts). */
+export function pluginStateDir(state: string): string {
+	return join(state, "plugin-state");
 }

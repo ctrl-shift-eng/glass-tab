@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Runs the compiled tests in .test-dist/ with node:test. Only tests whose
-// source still exists in src/ run, so a stale compiled file never runs.
+// source still exists in src/ (or automation/) run, so a stale compiled file
+// never runs.
 // Explicit discovery works on every Node 22+ release without glob support.
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
@@ -25,6 +26,7 @@ function findTests(dir) {
 const tests = findTests(outDir)
 	.filter(function hasSource(file) {
 		const rel = relative(outDir, file).replace(/\.js$/, ".ts");
+		if (rel.startsWith("automation/")) return existsSync(join(root, rel));
 		return existsSync(join(srcDir, rel));
 	})
 	.sort();

@@ -85,6 +85,10 @@ function packCheck() {
 		"dist/cli.js",
 		"dist/index.js",
 		"dist/index.d.ts",
+		"dist/plugin.js",
+		"dist/plugin.d.ts",
+		"dist/automation/glasstab-browser.js",
+		"dist/automation/glasstab-browser.d.ts",
 		"LICENSE",
 		"package.json",
 	]) {

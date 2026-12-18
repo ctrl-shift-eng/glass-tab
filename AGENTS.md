@@ -46,7 +46,7 @@ vendored design kit.
 - Prefer function declarations over arrow-function constants.
 - Write array types as `Array<Type>`.
 - Use `unknown` over `any`, and narrow it.
-- Tests are `src/**/*.test.ts`. They compile to `.test-dist/` and run with
+- Tests are `src/**/*.test.ts` and `automation/*.test.ts`. They compile to `.test-dist/` and run with
   `node --test`. They never ship in `dist/`.
 - Scripts in `scripts/` are zero-dependency Node ESM (`.mjs`).
 

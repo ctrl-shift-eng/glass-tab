@@ -19,22 +19,31 @@
 			"types": "./dist/index.d.ts",
 			"default": "./dist/index.js"
 		},
+		"./plugin": {
+			"types": "./dist/plugin.d.ts",
+			"default": "./dist/plugin.js"
+		},
+		"./automation": {
+			"types": "./dist/automation/glasstab-browser.d.ts",
+			"default": "./dist/automation/glasstab-browser.js"
+		},
 		"./package.json": "./package.json"
 	},
 	"files": [
 		"dist/",
 		"skills/",
 		"examples/",
+		"automation/glasstab-browser.ts",
 		"README.md",
 		"LICENSE"
 	],
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json",
-		"build:test": "tsc -p tsconfig.json",
-		"typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.build.json --noEmit",
+		"build": "tsc -p tsconfig.build.json && tsc -p tsconfig.automation.build.json",
+		"build:test": "tsc -p tsconfig.json && tsc -p tsconfig.automation.json",
+		"typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.automation.json --noEmit",
 		"lint": "biome check .",
 		"test": "npm run build:test && node scripts/run-tests.mjs",
-		"smoke": "npm run build && node test/smoke-browser.mjs",
+		"smoke": "npm run build && node test/smoke-browser.mjs && node test/smoke-plugin.mjs",
 		"provenance": "node scripts/check-provenance.mjs --root . --self-test",
 		"gate:light": "node scripts/gate.mjs --light",
 		"gate": "node scripts/gate.mjs"

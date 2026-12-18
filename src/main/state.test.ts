@@ -8,8 +8,11 @@ import {
 	downloadsDir,
 	downloadsLog,
 	ensureStateDir,
+	itemsDir,
 	logsDir,
+	pluginStateDir,
 	pluginsDir,
+	runsDir,
 	stateDir,
 	tabsFile,
 	tokenFile,
@@ -44,5 +47,8 @@ describe("the data folder", () => {
 		assert.equal(downloadsLog(s), join(s, "downloads", "downloads.jsonl"));
 		assert.equal(tabsFile(s), join(s, "tabs.json"));
 		assert.equal(pluginsDir(s), join(s, "plugins"));
+		assert.equal(pluginStateDir(s), join(s, "plugin-state"));
+		assert.equal(itemsDir(s), join(s, "items"));
+		assert.equal(runsDir(s), join(s, "runs"));
 	});
 });

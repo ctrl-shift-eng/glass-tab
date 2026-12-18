@@ -1,0 +1,11 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"rootDir": "automation",
+		"outDir": "dist/automation",
+		"declaration": true,
+		"sourceMap": false
+	},
+	"include": ["automation/**/*.ts"],
+	"exclude": ["automation/**/*.test.ts"]
+}
